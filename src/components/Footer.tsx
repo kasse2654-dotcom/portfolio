@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { identite } from "@/content/site";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-ligne">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-gris md:px-10">
+        <p>© {new Date().getFullYear()} {identite.nom} · Dakar, Sénégal</p>
+        <div className="flex gap-6">
+          <a href={identite.github} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">GitHub</a>
+          <a href={identite.linkedin} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">LinkedIn</a>
+          <Link href="/#haut" className="lien-trait hover:text-encre">Haut de page ↑</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
