@@ -1,0 +1,24 @@
+{
+  "titre": "DAKAR STYLE",
+  "ordre": 40,
+  "statut": "Concept · boutique mobile",
+  "enCours": false,
+  "contexte": "Mode urbaine, Dakar",
+  "annee": "2026",
+  "resume": "Boutique de vêtements pensée d'abord pour le téléphone, avec une identité visuelle noir, blanc cassé et turquoise.",
+  "details": [
+    "Identité visuelle et illustrations des produits dessinées en SVG.",
+    "Catalogue, nouveautés, panier et formulaire de contact.",
+    "Mise en page conçue pour le téléphone, puis adaptée à l'ordinateur."
+  ],
+  "techno": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "image": "/images/projets/dakar-style/image.webp",
+  "etude": {
+    "discriminant": false
+  }
+}

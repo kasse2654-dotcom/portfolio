@@ -4,23 +4,26 @@ import { notFound } from "next/navigation";
 import { ViewTransition, type CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
-import { projets } from "@/content/site";
+import { lireProjets } from "@/content/site";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
 
 // Génère une page par projet au moment du build
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projets = await lireProjets();
   return projets.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const projets = await lireProjets();
   const p = projets.find((x) => x.slug === slug);
   return p ? { title: p.titre, description: p.resume } : {};
 }
 
 export default async function PageProjet({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const projets = await lireProjets();
   const index = projets.findIndex((x) => x.slug === slug);
   if (index === -1) notFound();
   const p = projets[index];

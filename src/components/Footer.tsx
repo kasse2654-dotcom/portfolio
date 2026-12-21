@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { identite } from "@/content/site";
+import { lireIdentite } from "@/content/site";
 
-export function Footer() {
+export async function Footer() {
+  const identite = await lireIdentite();
   return (
     <footer className="border-t border-ligne">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-gris md:px-10">

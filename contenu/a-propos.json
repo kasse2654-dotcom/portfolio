@@ -1,0 +1,18 @@
+{
+  "phrase": "Je conçois des sites qui servent une vraie activité, du logo jusqu'à la mise en ligne.",
+  "texte": "Étudiant en Internet Management et Multimédia à l'UCAD, je développe en Next.js et Supabase et je crée les visuels qui vont avec. Je cherche un stage pour progresser au sein d'une équipe.",
+  "langues": [
+    {
+      "langue": "Français",
+      "niveau": "Courant"
+    },
+    {
+      "langue": "Wolof",
+      "niveau": "Courant"
+    },
+    {
+      "langue": "Anglais",
+      "niveau": "Notions"
+    }
+  ]
+}

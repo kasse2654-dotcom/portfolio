@@ -21,6 +21,12 @@ async function headers() {
 
 const nextConfig: NextConfig = apercu
   ? { output: "export", trailingSlash: true, images: { unoptimized: true } }
-  : { headers };
+  : {
+      headers,
+      // Raccourci : /admin ouvre l'espace administrateur
+      async redirects() {
+        return [{ source: "/admin", destination: "/keystatic", permanent: false }];
+      },
+    };
 
 export default nextConfig;

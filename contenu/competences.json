@@ -1,0 +1,68 @@
+{
+  "domaines": [
+    {
+      "domaine": "Développement web",
+      "niveau": "Projets livrés",
+      "outils": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "domaine": "Base de données",
+      "niveau": "Authentification et accès sécurisés",
+      "outils": [
+        "Supabase",
+        "PostgreSQL",
+        "RLS"
+      ]
+    },
+    {
+      "domaine": "Design graphique",
+      "niveau": "Intermédiaire",
+      "outils": [
+        "Photoshop",
+        "Illustrator",
+        "Canva",
+        "Figma"
+      ]
+    },
+    {
+      "domaine": "Marketing digital",
+      "niveau": "Contenus et réseaux",
+      "outils": [
+        "Inbound marketing",
+        "HubSpot",
+        "Contenus",
+        "Facebook",
+        "Instagram",
+        "TikTok"
+      ]
+    },
+    {
+      "domaine": "Vidéo",
+      "niveau": "Montage",
+      "outils": [
+        "CapCut",
+        "Montage",
+        "Formats réseaux"
+      ]
+    },
+    {
+      "domaine": "Outils",
+      "niveau": "Au quotidien",
+      "outils": [
+        "Git",
+        "GitHub",
+        "Vercel",
+        "Netlify",
+        "VS Code"
+      ]
+    }
+  ]
+}

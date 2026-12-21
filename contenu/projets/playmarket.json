@@ -1,0 +1,49 @@
+{
+  "titre": "PlayMarket",
+  "ordre": 20,
+  "statut": "Projet personnel · en ligne, en développement",
+  "enCours": true,
+  "contexte": "Marketplace de services gaming",
+  "annee": "2026",
+  "resume": "Plateforme qui met en relation joueurs et vendeurs de services gaming (coaching, design, montage, tournois, accessoires), avec vendeurs vérifiés et paiement mobile.",
+  "details": [
+    "Business plan et dossier d'architecture avant la première ligne de code.",
+    "Comptes, profils vendeurs publics et vérification d'identité des vendeurs.",
+    "Messagerie intégrée et avis liés à de vraies commandes.",
+    "Modération automatique : offres douteuses mises en attente, offre signalée par 3 membres masquée.",
+    "Paiement Wave et Orange Money préparé (confirmation par webhook signé), activé après validation du prestataire."
+  ],
+  "techno": [
+    "Next.js",
+    "Vercel",
+    "GitHub"
+  ],
+  "lien": "https://playmarket-three.vercel.app",
+  "image": "/images/projets/playmarket/image.webp",
+  "etude": {
+    "discriminant": true,
+    "value": {
+      "besoin": "Les joueurs achètent des services (coaching, logos d'équipe, montages vidéo) à des inconnus sur les réseaux sociaux, sans aucune garantie. PlayMarket veut rendre ces échanges sûrs.",
+      "demarche": [
+        "Business plan et dossier d'architecture pour valider le modèle avant de développer.",
+        "Confiance d'abord : vérification d'identité des vendeurs et avis possibles uniquement après une vraie commande.",
+        "Modération automatique : les offres douteuses attendent l'administrateur, une offre signalée trois fois est masquée.",
+        "Paiement Wave et Orange Money confirmé par un message signé du prestataire, jamais par le navigateur.",
+        "Achats volontairement fermés tant que le prestataire de paiement n'a pas validé la plateforme."
+      ],
+      "resultat": "La plateforme est en ligne en phase de test : comptes, vendeurs et annonces fonctionnent ; les achats ouvriront avec le paiement agréé.",
+      "captures": [
+        {
+          "image": "/images/projets/playmarket/capture-1.webp",
+          "legende": "Connexion à l'espace membre",
+          "mobile": false
+        },
+        {
+          "image": "/images/projets/playmarket/capture-2.webp",
+          "legende": "Accueil sur téléphone",
+          "mobile": true
+        }
+      ]
+    }
+  }
+}

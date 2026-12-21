@@ -1,0 +1,56 @@
+{
+  "titre": "Rabs Création",
+  "ordre": 10,
+  "statut": "Projet client · en ligne",
+  "enCours": false,
+  "contexte": "Atelier de couture, Libreville (Gabon)",
+  "annee": "2026",
+  "resume": "Site premium, boutique en ligne, couture sur mesure avec devis et rendez-vous, et outil de gestion pour l'équipe de l'atelier.",
+  "details": [
+    "Du cahier des charges à la livraison, avec procès-verbal et guide d'administration remis à la cliente.",
+    "Boutique, sur-mesure, prise de rendez-vous et galerie des réalisations.",
+    "Espace administrateur : commandes, stocks, tableau de bord, rôles de l'équipe.",
+    "Sécurité : règles d'accès à la base testées, double authentification pour l'équipe.",
+    "Tests automatisés et version mobile travaillée écran par écran."
+  ],
+  "techno": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Supabase",
+    "Netlify"
+  ],
+  "lien": "https://rabs-creation.netlify.app",
+  "image": "/images/projets/rabs-creation/image.webp",
+  "etude": {
+    "discriminant": true,
+    "value": {
+      "besoin": "Donner à l'atelier une vitrine à la hauteur de son travail, vendre son prêt-à-porter en ligne et organiser les demandes de sur-mesure et les rendez-vous, avec un outil simple pour l'équipe.",
+      "demarche": [
+        "Cahier des charges rédigé et validé avec la cliente avant la première ligne de code.",
+        "Développement par étapes, chacune testée puis validée avant de passer à la suivante.",
+        "Sécurité pensée dès le départ : rôles de l'équipe, règles d'accès à la base, double authentification.",
+        "Version téléphone travaillée écran par écran, car la majorité des clients viennent du mobile.",
+        "Livraison avec procès-verbal et guide d'administration pour que l'équipe soit autonome."
+      ],
+      "resultat": "Le site est en ligne et remis à la cliente, avec un guide pour gérer seule ses produits, ses commandes et ses rendez-vous.",
+      "captures": [
+        {
+          "image": "/images/projets/rabs-creation/etude/value/captures/0/image.webp",
+          "legende": "La boutique",
+          "mobile": false
+        },
+        {
+          "image": "/images/projets/rabs-creation/etude/value/captures/1/image.webp",
+          "legende": "Accueil sur téléphone",
+          "mobile": true
+        },
+        {
+          "image": "/images/projets/rabs-creation/etude/value/captures/2/image.webp",
+          "legende": "La page sur-mesure",
+          "mobile": false
+        }
+      ]
+    }
+  }
+}

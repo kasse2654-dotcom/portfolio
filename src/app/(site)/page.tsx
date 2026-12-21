@@ -4,13 +4,22 @@ import { ViewTransition, type CSSProperties } from "react";
 import { Galerie } from "@/components/Galerie";
 import { Reveal } from "@/components/Reveal";
 import { LecteurVideo } from "@/components/LecteurVideo";
-import { aPropos, certification, competences, creations, identite, marketing, parcours, projets, videos } from "@/content/site";
+import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, videos } from "@/content/site";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
 const conteneur = "mx-auto max-w-[1320px] px-5 md:px-10";
 const etiquette = "text-xs uppercase tracking-[0.18em] text-gris";
 
-export default function Accueil() {
+export default async function Accueil() {
+  const [identite, aPropos, competences, creations, marketing, { etapes: parcours, certification }, projets] = await Promise.all([
+    lireIdentite(),
+    lireAPropos(),
+    lireCompetences(),
+    lireCreations(),
+    lireMarketing(),
+    lireParcours(),
+    lireProjets(),
+  ]);
   const bandeau = ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Photoshop", "Illustrator", "Figma", "Marketing digital", "Montage vidéo"];
 
   return (
@@ -42,7 +51,7 @@ export default function Accueil() {
         <figure className="entree order-1 lg:order-2 lg:col-span-5" style={delai(250)}>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[300px] overflow-hidden rounded-[4px] sm:max-w-[420px] lg:max-w-none">
             <Image
-              src="/images/moussa-kasse.webp"
+              src={identite.photo}
               alt="Portrait de Moussa Kassé"
               fill
               priority
