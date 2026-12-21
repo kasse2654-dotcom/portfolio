@@ -82,6 +82,65 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
         </Reveal>
       </div>
 
+      {p.etude && (
+        <section className="mt-28">
+          <div className="grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
+            <Reveal className="lg:col-span-4">
+              <h2 className="text-sm uppercase tracking-[0.18em] text-gris">Le besoin</h2>
+            </Reveal>
+            <Reveal delai={100} className="lg:col-span-8">
+              <p className="font-titre text-[clamp(24px,2.8vw,36px)] leading-snug tracking-[-0.02em]">{p.etude.besoin}</p>
+            </Reveal>
+          </div>
+
+          <div className="mt-20 grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
+            <Reveal className="lg:col-span-4">
+              <h2 className="text-sm uppercase tracking-[0.18em] text-gris">Ma démarche</h2>
+            </Reveal>
+            <ol className="lg:col-span-8">
+              {p.etude.demarche.map((d, i) => (
+                <Reveal as="li" key={d} delai={i * 70} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-ligne py-5 text-[17px] leading-relaxed">
+                  <span className="font-titre text-accent-clair">{i + 1}.</span>
+                  <span>{d}</span>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+
+          {/* Captures : ordinateur en large, téléphone dans un cadre */}
+          <div className="mt-20 grid items-start gap-8 md:grid-cols-3">
+            {p.etude.captures.map((c, i) => (
+              <Reveal
+                as="figure"
+                key={c.src}
+                delai={i * 100}
+                className={c.mobile ? "md:col-span-1" : "md:col-span-2"}
+              >
+                <div
+                  className={
+                    c.mobile
+                      ? "mx-auto max-w-[300px] overflow-hidden rounded-[28px] border-[6px] border-[#1c1c21] bg-black"
+                      : "overflow-hidden rounded-[4px] border border-ligne"
+                  }
+                >
+                  <Image src={c.src} alt={`${p.titre} : ${c.legende}`} width={c.largeur} height={c.hauteur} sizes={c.mobile ? "300px" : "(min-width: 768px) 820px, 100vw"} className="h-auto w-full" />
+                </div>
+                <figcaption className={`mt-3 text-sm text-gris ${c.mobile ? "text-center" : ""}`}>{c.legende}</figcaption>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-20 grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
+            <Reveal className="lg:col-span-4">
+              <h2 className="text-sm uppercase tracking-[0.18em] text-gris">Le résultat</h2>
+            </Reveal>
+            <Reveal delai={100} className="lg:col-span-8">
+              <p className="font-titre text-[clamp(24px,2.8vw,36px)] leading-snug tracking-[-0.02em]">{p.etude.resultat}</p>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {suivant.slug !== p.slug && (
         <Link href={`/projets/${suivant.slug}`} className="group mt-24 block border-t border-ligne pt-10">
           <span className="text-sm text-gris">Projet suivant</span>

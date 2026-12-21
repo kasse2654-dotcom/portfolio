@@ -18,6 +18,13 @@ export type Projet = {
   techno: string[];
   lien?: string;
   image: { src: string; largeur: number; hauteur: number };
+  // Étude de cas (facultative) : affichée sur la page du projet
+  etude?: {
+    besoin: string;
+    demarche: string[];
+    resultat: string;
+    captures: { src: string; legende: string; largeur: number; hauteur: number; mobile?: boolean }[];
+  };
 };
 
 export type Creation = {
@@ -83,6 +90,24 @@ export const projets: Projet[] = [
     techno: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Netlify"],
     lien: "https://rabs-creation.netlify.app",
     image: { src: "/images/projet-rabs-creation.webp", largeur: 960, hauteur: 600 },
+    etude: {
+      besoin:
+        "Donner à l'atelier une vitrine à la hauteur de son travail, vendre son prêt-à-porter en ligne et organiser les demandes de sur-mesure et les rendez-vous, avec un outil simple pour l'équipe.",
+      demarche: [
+        "Cahier des charges rédigé et validé avec la cliente avant la première ligne de code.",
+        "Développement par étapes, chacune testée puis validée avant de passer à la suivante.",
+        "Sécurité pensée dès le départ : rôles de l'équipe, règles d'accès à la base, double authentification.",
+        "Version téléphone travaillée écran par écran, car la majorité des clients viennent du mobile.",
+        "Livraison avec procès-verbal et guide d'administration pour que l'équipe soit autonome.",
+      ],
+      resultat:
+        "Le site est en ligne et remis à la cliente, avec un guide pour gérer seule ses produits, ses commandes et ses rendez-vous.",
+      captures: [
+        { src: "/images/etudes/rabs-boutique.webp", legende: "La boutique", largeur: 1200, hauteur: 703 },
+        { src: "/images/etudes/rabs-mobile.webp", legende: "Accueil sur téléphone", largeur: 480, hauteur: 938, mobile: true },
+        { src: "/images/etudes/rabs-sur-mesure.webp", legende: "La page sur-mesure", largeur: 1200, hauteur: 703 },
+      ],
+    },
   },
   {
     slug: "playmarket",
@@ -103,6 +128,23 @@ export const projets: Projet[] = [
     techno: ["Next.js", "Vercel", "GitHub"],
     lien: "https://playmarket-three.vercel.app",
     image: { src: "/images/projet-playmarket.webp", largeur: 960, hauteur: 600 },
+    etude: {
+      besoin:
+        "Les joueurs achètent des services (coaching, logos d'équipe, montages vidéo) à des inconnus sur les réseaux sociaux, sans aucune garantie. PlayMarket veut rendre ces échanges sûrs.",
+      demarche: [
+        "Business plan et dossier d'architecture pour valider le modèle avant de développer.",
+        "Confiance d'abord : vérification d'identité des vendeurs et avis possibles uniquement après une vraie commande.",
+        "Modération automatique : les offres douteuses attendent l'administrateur, une offre signalée trois fois est masquée.",
+        "Paiement Wave et Orange Money confirmé par un message signé du prestataire, jamais par le navigateur.",
+        "Achats volontairement fermés tant que le prestataire de paiement n'a pas validé la plateforme.",
+      ],
+      resultat:
+        "La plateforme est en ligne en phase de test : comptes, vendeurs et annonces fonctionnent ; les achats ouvriront avec le paiement agréé.",
+      captures: [
+        { src: "/images/etudes/playmarket-connexion.webp", legende: "Connexion à l'espace membre", largeur: 1200, hauteur: 703 },
+        { src: "/images/etudes/playmarket-mobile.webp", legende: "Accueil sur téléphone", largeur: 480, hauteur: 938, mobile: true },
+      ],
+    },
   },
   {
     slug: "arcade-style",
