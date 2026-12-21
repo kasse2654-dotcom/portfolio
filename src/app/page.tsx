@@ -151,16 +151,38 @@ export default function Accueil() {
             </h2>
             <span className={etiquette}>Contenus · Réseaux · Vidéo</span>
           </Reveal>
-          <div className="grid gap-px overflow-hidden rounded-[4px] bg-ligne md:grid-cols-2">
-            {marketing.map((m, i) => (
-              <Reveal key={m.titre} delai={i * 80} className="flex flex-col justify-between gap-10 bg-fond-2 p-8 md:min-h-[260px] md:p-10">
-                <p className="text-sm text-accent-clair">{m.preuve}</p>
-                <div>
-                  <p className="font-titre text-[clamp(26px,3vw,40px)] font-medium leading-tight tracking-[-0.03em]">{m.titre}</p>
-                  <p className="mt-3 max-w-[40ch] text-gris">{m.texte}</p>
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Vidéo verticale réalisée pour les réseaux sociaux */}
+            <Reveal variante="devoile" className="lg:col-span-5">
+              <figure className="mx-auto w-full max-w-[340px]">
+                <div className="overflow-hidden rounded-[28px] border-[6px] border-[#1c1c21] bg-black shadow-[0_40px_120px_-40px_rgba(47,91,234,.45)]">
+                  <video
+                    src="/videos/rabs-reseaux-9x16.mp4"
+                    poster="/videos/rabs-reseaux-9x16.webp"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label="Vidéo verticale de lancement Rabs Création pour les réseaux sociaux"
+                    className="aspect-[9/16] w-full object-cover"
+                  />
                 </div>
-              </Reveal>
-            ))}
+                <figcaption className="mt-4 text-center text-sm text-gris">Lancement Rabs Création · format 9:16</figcaption>
+              </figure>
+            </Reveal>
+
+            <ul className="lg:col-span-7">
+              {marketing.map((m, i) => (
+                <Reveal as="li" key={m.titre} delai={i * 80} className="grid gap-2 border-t border-ligne py-7 last:border-b sm:grid-cols-[1fr_auto] sm:gap-8">
+                  <div>
+                    <p className="font-titre text-[clamp(24px,2.6vw,34px)] font-medium leading-tight tracking-[-0.03em]">{m.titre}</p>
+                    <p className="mt-2 max-w-[44ch] text-gris">{m.texte}</p>
+                  </div>
+                  <p className="text-sm text-accent-clair sm:pt-2 sm:text-right">{m.preuve}</p>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
