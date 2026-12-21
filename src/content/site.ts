@@ -188,9 +188,7 @@ export const creations: Creation[] = [
   { titre: "Le Festin", type: "Affiche d'ouverture · Restaurant", image: { src: "/images/affiche-le-festin.webp", largeur: 900, hauteur: 1097 } },
   { titre: "Jamm ci Gox Yi", type: "Logo · Identité visuelle", image: { src: "/images/logo-jamm-ci-gox-yi.webp", largeur: 595, hauteur: 842 }, fond: "clair" },
   { titre: "Rita's Pastries", type: "Affiche menu · Pâtisserie", image: { src: "/images/affiche-ritas-pastries.webp", largeur: 605, hauteur: 908 } },
-  { titre: "Babel Plombier", type: "Affiche publicitaire · Artisan", image: { src: "/images/affiche-babel-plombier.webp", largeur: 595, hauteur: 842 } },
   { titre: "Royal Men", type: "Flyer · Boutique de mode homme", image: { src: "/images/affiche-royal-men.webp", largeur: 900, hauteur: 600 }, fond: "sombre" },
-  { titre: "KING barber", type: "Flyer · Salon de coiffure", image: { src: "/images/affiche-king-barber.webp", largeur: 900, hauteur: 598 }, fond: "sombre" },
 ];
 
 export const competences = [

@@ -43,7 +43,7 @@ export function Galerie({ creations }: { creations: Creation[] }) {
 
   return (
     <>
-      <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+      <ul className="columns-1 gap-6 sm:columns-2">
         {creations.map((c, i) => (
           <Reveal as="li" key={c.titre} delai={(i % 3) * 90} className="mb-5 break-inside-avoid">
             <button
@@ -65,7 +65,7 @@ export function Galerie({ creations }: { creations: Creation[] }) {
                       alt={`${c.titre} : ${c.type}`}
                       width={c.image.largeur}
                       height={c.image.hauteur}
-                      sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 640px) 620px, 100vw"
                       className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
                     />
                   </ViewTransition>
