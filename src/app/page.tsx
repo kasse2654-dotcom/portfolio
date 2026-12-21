@@ -4,14 +4,14 @@ import { ViewTransition, type CSSProperties } from "react";
 import { Galerie } from "@/components/Galerie";
 import { Reveal } from "@/components/Reveal";
 import { LecteurVideo } from "@/components/LecteurVideo";
-import { aPropos, certification, competences, creations, identite, parcours, projets, videos } from "@/content/site";
+import { aPropos, certification, competences, creations, identite, marketing, parcours, projets, videos } from "@/content/site";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
 const conteneur = "mx-auto max-w-[1320px] px-5 md:px-10";
 const etiquette = "text-xs uppercase tracking-[0.18em] text-gris";
 
 export default function Accueil() {
-  const bandeau = ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Photoshop", "Illustrator", "Figma", "Montage vidéo"];
+  const bandeau = ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Photoshop", "Illustrator", "Figma", "Marketing digital", "Montage vidéo"];
 
   return (
     <div id="haut">
@@ -140,6 +140,31 @@ export default function Accueil() {
         ))}
       </section>
 
+      {/* ================= MARKETING DIGITAL ================= */}
+      <section id="marketing" className="border-t border-ligne bg-fond-2">
+        <div className={`${conteneur} py-28 md:py-40`}>
+          <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
+            <h2 className="font-titre text-[clamp(44px,7vw,96px)] font-semibold leading-none tracking-[-0.04em]">
+              Marketing
+              <br />
+              digital
+            </h2>
+            <span className={etiquette}>Contenus · Réseaux · Vidéo</span>
+          </Reveal>
+          <div className="grid gap-px overflow-hidden rounded-[4px] bg-ligne md:grid-cols-2">
+            {marketing.map((m, i) => (
+              <Reveal key={m.titre} delai={i * 80} className="flex flex-col justify-between gap-10 bg-fond-2 p-8 md:min-h-[260px] md:p-10">
+                <p className="text-sm text-accent-clair">{m.preuve}</p>
+                <div>
+                  <p className="font-titre text-[clamp(26px,3vw,40px)] font-medium leading-tight tracking-[-0.03em]">{m.titre}</p>
+                  <p className="mt-3 max-w-[40ch] text-gris">{m.texte}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ================= À PROPOS ================= */}
       <section id="a-propos" className="border-t border-ligne">
         <div className={`${conteneur} py-28 md:py-40`}>
@@ -180,7 +205,7 @@ export default function Accueil() {
           </div>
 
           {/* Compétences, sans phrases : juste les outils */}
-          <div id="competences" className="mt-28 grid gap-px overflow-hidden rounded-[4px] bg-ligne sm:grid-cols-2 lg:grid-cols-5">
+          <div id="competences" className="mt-28 grid gap-px overflow-hidden rounded-[4px] bg-ligne sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {competences.map((c, i) => (
               <Reveal key={c.domaine} delai={i * 60} className="bg-fond p-6">
                 <p className="font-titre text-lg font-medium tracking-tight">{c.domaine}</p>

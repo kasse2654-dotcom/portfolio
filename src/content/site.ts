@@ -118,13 +118,22 @@ export const competences = [
   { domaine: "Développement web", niveau: "Projets livrés", outils: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML", "CSS", "JavaScript"] },
   { domaine: "Base de données", niveau: "Authentification et accès sécurisés", outils: ["Supabase", "PostgreSQL", "RLS"] },
   { domaine: "Design graphique", niveau: "Intermédiaire", outils: ["Photoshop", "Illustrator", "Canva", "Figma"] },
-  { domaine: "Vidéo et contenus", niveau: "Réseaux sociaux", outils: ["CapCut", "Montage", "Facebook", "Instagram", "TikTok"] },
+  { domaine: "Marketing digital", niveau: "Contenus et réseaux", outils: ["Inbound marketing", "HubSpot", "Contenus", "Facebook", "Instagram", "TikTok"] },
+  { domaine: "Vidéo", niveau: "Montage", outils: ["CapCut", "Montage", "Formats réseaux"] },
   { domaine: "Outils", niveau: "Au quotidien", outils: ["Git", "GitHub", "Vercel", "Netlify", "Claude Code"] },
 ];
 
 export const parcours = [
   { periode: "2025 — aujourd'hui", titre: "DES Internet Management et Technologies Web & Multimédia", lieu: "Université Cheikh Anta Diop de Dakar, CURI. Passage en deuxième année validé." },
   { periode: "2025", titre: "Baccalauréat série L", lieu: "Sénégal" },
+];
+
+// Section « Marketing digital » : uniquement ce que Moussa a réellement fait
+export const marketing = [
+  { titre: "Inbound marketing", texte: "Attirer et convertir des clients avec du contenu utile.", preuve: "Certifié HubSpot Academy" },
+  { titre: "Création de contenus", texte: "Affiches, visuels et vidéos courtes pour les réseaux sociaux.", preuve: "Facebook · Instagram · TikTok" },
+  { titre: "Vidéo publicitaire", texte: "Film de lancement d'un site client, décliné pour chaque réseau.", preuve: "Formats 16:9 · 1:1 · 9:16" },
+  { titre: "Gestion de pages", texte: "Animation de mes propres pages et du compte TikTok VisioBoost.", preuve: "Publication · suivi" },
 ];
 
 export const certification = { titre: "Inbound Marketing", organisme: "HubSpot Academy" };
