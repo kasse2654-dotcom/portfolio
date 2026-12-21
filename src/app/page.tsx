@@ -68,11 +68,11 @@ export default function Accueil() {
       <section id="projets" className={`${conteneur} py-28 md:py-40`}>
         <Reveal className="mb-14 flex items-end justify-between">
           <h2 className="font-titre text-[clamp(44px,7vw,96px)] font-semibold leading-none tracking-[-0.04em]">Projets</h2>
-          <span className={etiquette}>{String(projets.length).padStart(2, "0")}</span>
+          <span className={etiquette}>Sites en ligne · Concepts</span>
         </Reveal>
 
         <div className="grid gap-20 md:gap-28">
-          {projets.map((p) => (
+          {projets.filter((p) => !p.statut.startsWith("Concept")).map((p) => (
             <article key={p.slug}>
               <Reveal variante="devoile">
                 <Link
@@ -98,7 +98,7 @@ export default function Accueil() {
                   {p.titre}
                 </Link>
                 <div className="flex items-center gap-6 text-sm">
-                  <span className={p.enCours ? "text-amber-300" : "text-accent-clair"}>{p.enCours ? "En développement" : "Projet client"}</span>
+                  <span className={p.enCours ? "text-amber-300" : "text-accent-clair"}>{p.enCours ? "En développement" : p.statut.split(" · ")[0]}</span>
                   <span className="text-gris">{p.techno.slice(0, 2).join(" · ")}</span>
                   {p.lien && (
                     <a href={p.lien} target="_blank" rel="noopener noreferrer" className="lien-trait">
@@ -108,6 +108,31 @@ export default function Accueil() {
                 </div>
               </Reveal>
             </article>
+          ))}
+        </div>
+        {/* Concepts : boutiques conçues et développées de A à Z */}
+        <div className="mt-24 grid gap-10 md:grid-cols-2">
+          {projets.filter((p) => p.statut.startsWith("Concept")).map((p, i) => (
+            <Reveal key={p.slug} delai={i * 100}>
+              <Link href={`/projets/${p.slug}`} data-curseur="Voir" className="group block overflow-hidden rounded-[4px] bg-fond-2" aria-label={`Voir le projet ${p.titre}`}>
+                <ViewTransition name={`projet-${p.slug}`}>
+                  <Image
+                    src={p.image.src}
+                    alt={`Page d'accueil du site ${p.titre}`}
+                    width={p.image.largeur}
+                    height={p.image.hauteur}
+                    sizes="(min-width: 768px) 620px, 100vw"
+                    className="h-auto w-full transition-transform duration-[1.4s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+                  />
+                </ViewTransition>
+              </Link>
+              <div className="mt-5 flex items-end justify-between gap-4 border-b border-ligne pb-5">
+                <Link href={`/projets/${p.slug}`} className="font-titre text-[clamp(26px,3vw,40px)] font-semibold leading-none tracking-[-0.03em] transition-colors hover:text-accent-clair">
+                  {p.titre}
+                </Link>
+                <span className="text-sm text-gris">{p.statut}</span>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>

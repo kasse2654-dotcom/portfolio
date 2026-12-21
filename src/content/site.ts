@@ -104,6 +104,42 @@ export const projets: Projet[] = [
     lien: "https://playmarket-three.vercel.app",
     image: { src: "/images/projet-playmarket.webp", largeur: 960, hauteur: 600 },
   },
+  {
+    slug: "arcade-style",
+    titre: "ARCADE STYLE",
+    statut: "Concept · boutique en ligne",
+    enCours: false,
+    contexte: "Boutique streetwear, Sénégal",
+    annee: "2026",
+    resume:
+      "Boutique en ligne complète pour une marque de streetwear : catalogue, recherche et filtres, favoris, panier et commande par WhatsApp.",
+    details: [
+      "Neuf pages : accueil, boutique, nouveautés, promotions, fiche produit, favoris, panier, contact.",
+      "Recherche et filtres par catégorie, prix, taille et couleur.",
+      "Panier avec choix de la livraison et envoi de la commande par WhatsApp.",
+      "Interface de gestion du catalogue : ajout, modification, stock et photos.",
+      "Emplacements prévus pour le paiement Wave et Orange Money.",
+    ],
+    techno: ["HTML", "CSS", "JavaScript"],
+    image: { src: "/images/projet-arcade-style.webp", largeur: 960, hauteur: 600 },
+  },
+  {
+    slug: "dakar-style",
+    titre: "DAKAR STYLE",
+    statut: "Concept · boutique mobile",
+    enCours: false,
+    contexte: "Mode urbaine, Dakar",
+    annee: "2026",
+    resume:
+      "Boutique de vêtements pensée d'abord pour le téléphone, avec une identité visuelle noir, blanc cassé et turquoise.",
+    details: [
+      "Identité visuelle et illustrations des produits dessinées en SVG.",
+      "Catalogue, nouveautés, panier et formulaire de contact.",
+      "Mise en page conçue pour le téléphone, puis adaptée à l'ordinateur.",
+    ],
+    techno: ["HTML", "CSS", "JavaScript", "SVG"],
+    image: { src: "/images/projet-dakar-style.webp", largeur: 960, hauteur: 600 },
+  },
 ];
 
 export const creations: Creation[] = [
@@ -121,7 +157,7 @@ export const competences = [
   { domaine: "Design graphique", niveau: "Intermédiaire", outils: ["Photoshop", "Illustrator", "Canva", "Figma"] },
   { domaine: "Marketing digital", niveau: "Contenus et réseaux", outils: ["Inbound marketing", "HubSpot", "Contenus", "Facebook", "Instagram", "TikTok"] },
   { domaine: "Vidéo", niveau: "Montage", outils: ["CapCut", "Montage", "Formats réseaux"] },
-  { domaine: "Outils", niveau: "Au quotidien", outils: ["Git", "GitHub", "Vercel", "Netlify", "Claude Code"] },
+  { domaine: "Outils", niveau: "Au quotidien", outils: ["Git", "GitHub", "Vercel", "Netlify", "VS Code"] },
 ];
 
 export const parcours = [
