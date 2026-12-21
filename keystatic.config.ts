@@ -6,7 +6,17 @@
  * - En ligne : connexion avec GitHub, chaque enregistrement crée un commit sur le dépôt,
  *   puis Vercel remet le site en ligne automatiquement.
  */
+import { createElement as h } from "react";
 import { collection, config, fields, singleton } from "@keystatic/core";
+
+// Logo « MK » affiché en haut de l'espace administrateur
+const Logo = () =>
+  h(
+    "svg",
+    { width: 26, height: 26, viewBox: "0 0 26 26", "aria-hidden": true },
+    h("rect", { width: 26, height: 26, rx: 6, fill: "#2f5bea" }),
+    h("text", { x: 13, y: 17.5, textAnchor: "middle", fontSize: 11, fontWeight: 700, fill: "#fff", fontFamily: "system-ui, sans-serif" }, "MK"),
+  );
 
 // Mode GitHub dès que l'application GitHub est configurée sur Vercel ; sinon mode local (développement).
 export const modeGithub = Boolean(process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG);
@@ -19,7 +29,7 @@ export default config({
     ? { kind: "github", repo: "kasse2654-dotcom/portfolio" }
     : { kind: "local" },
   ui: {
-    brand: { name: "Portfolio · Moussa Kassé" },
+    brand: { name: "Moussa Kassé · Admin", mark: Logo },
     navigation: {
       Contenu: ["identite", "projets", "creations", "marketing", "aPropos", "competences", "parcours"],
     },
