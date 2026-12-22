@@ -38,26 +38,25 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-500 ${
-        compact || ouvert
-          ? "border-b border-ligne bg-fond/85 py-3 backdrop-blur-md"
-          : "border-b border-transparent py-5"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
+        compact || ouvert ? "border-white/[0.08] bg-fond" : "border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10">
-        <Link href="/" className="font-titre text-[17px] font-semibold tracking-tight">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 md:px-8">
+        <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em]">
+          <span className="grid size-6 place-items-center rounded-md bg-accent text-[11px] font-bold text-white">MK</span>
           Moussa Kassé
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
           {liens.map((l) => (
-            <Link key={l.href} href={l.href} className="lien-trait text-[15px] text-gris transition-colors hover:text-encre">
+            <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-[13px] text-gris transition-colors duration-150 hover:text-encre">
               {l.label}
             </Link>
           ))}
           <Link
             href="/#contact"
-            className="rounded-full bg-encre px-5 py-2.5 text-[15px] font-medium text-fond transition-colors hover:bg-accent hover:text-white"
+            className="ml-3 rounded-lg bg-encre px-4 py-2 text-[13px] font-medium text-fond transition-colors duration-150 hover:bg-white/90"
           >
             Me contacter
           </Link>
@@ -79,7 +78,7 @@ export function Nav() {
       {/* Menu plein écran sur téléphone */}
       <div
         id="menu-mobile"
-        className={`fixed inset-x-0 bottom-0 top-[61px] bg-fond px-5 transition-[opacity,visibility] duration-500 md:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-16 bg-fond px-5 transition-[opacity,visibility] duration-500 md:hidden ${
           ouvert ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
@@ -89,7 +88,7 @@ export function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setOuvert(false)}
-              className="border-b border-ligne py-5 font-titre text-4xl font-medium tracking-tight transition-[opacity,transform] duration-700"
+              className="border-b border-ligne py-4 text-2xl font-semibold tracking-[-0.02em] transition-[opacity,transform] duration-500"
               style={{
                 transitionDelay: ouvert ? `${120 + i * 60}ms` : "0ms",
                 opacity: ouvert ? 1 : 0,

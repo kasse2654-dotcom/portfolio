@@ -8,7 +8,7 @@ export function LecteurVideo({ src, affiche, titre }: { src: string; affiche: st
   const [lancee, setLancee] = useState(false);
 
   return (
-    <div className="group relative overflow-hidden rounded-[4px] bg-fond-2" data-curseur={lancee ? undefined : "Lire"}>
+    <div className="group relative overflow-hidden rounded-lg bg-surface">
       <video
         ref={ref}
         src={src}
@@ -29,8 +29,8 @@ export function LecteurVideo({ src, affiche, titre }: { src: string; affiche: st
           className="absolute inset-0 grid place-items-center bg-black/20 transition-colors hover:bg-black/30"
           aria-label={`Lire la vidéo : ${titre}`}
         >
-          <span className="grid size-20 place-items-center rounded-full bg-encre text-fond transition-transform duration-500 group-hover:scale-110 md:size-24">
-            <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden>
+          <span className="grid size-16 place-items-center rounded-full bg-encre text-fond shadow-[0_8px_24px_rgb(0_0_0_/_0.5)] transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105 md:size-20">
+            <svg width="18" height="22" viewBox="0 0 22 26" aria-hidden>
               <path d="M0 0 22 13 0 26Z" fill="currentColor" />
             </svg>
           </span>

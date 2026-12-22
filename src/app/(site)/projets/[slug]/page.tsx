@@ -5,6 +5,7 @@ import { ViewTransition, type CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { lireProjets } from "@/content/site";
+import { Fleche } from "@/components/Fleche";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
 
@@ -30,30 +31,30 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
   const suivant = projets[(index + 1) % projets.length];
 
   return (
-    <article className="mx-auto max-w-[1320px] px-5 pb-24 pt-32 md:px-10 md:pt-40">
+    <article className="mx-auto max-w-[1280px] px-5 pb-24 pt-28 md:px-8 md:pt-36">
       <Link href="/#projets" className="entree group inline-flex items-center gap-2 text-gris hover:text-encre" style={delai(50)}>
-        <span className="transition-transform duration-500 group-hover:-translate-x-1">←</span>
-        <span className="lien-trait">Tous les projets</span>
+        <Fleche sens="gauche" className="transition-transform duration-300 group-hover:-translate-x-1" />
+        <span className="text-sm">Tous les projets</span>
       </Link>
 
       <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <p className={`entree text-sm ${p.enCours ? "text-amber-300" : "text-accent-clair"}`} style={delai(100)}>{p.statut}</p>
-          <h1 className="mt-4 font-titre text-[clamp(48px,9vw,112px)] font-semibold leading-[0.92] tracking-[-0.035em] [font-stretch:110%]">
+          <p className="entree inline-flex items-center gap-2 rounded-full border border-ligne-forte bg-surface/60 px-3 py-1 text-xs font-medium text-gris" style={delai(100)}><span className={`size-1.5 rounded-full ${p.enCours ? "bg-amber-400" : "bg-succes"}`} />{p.statut}</p>
+          <h1 className="mt-4 text-[clamp(40px,6.4vw,80px)] font-semibold leading-[1.02] tracking-[-0.04em]">
             <span className="ligne"><span style={delai(150)}>{p.titre}</span></span>
           </h1>
         </div>
         {p.lien && (
           <div className="entree lg:col-span-4 lg:justify-self-end" style={delai(350)}>
-            <a href={p.lien} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-accent px-7 py-3.5 font-medium text-white transition-colors hover:bg-accent-fonce">
-              Voir le site en ligne ↗
+            <a href={p.lien} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-fonce">
+              Voir le site en ligne <Fleche />
             </a>
           </div>
         )}
       </header>
 
       <ViewTransition name={`projet-${p.slug}`}>
-        <div className="mt-12 overflow-hidden rounded-[4px] border border-ligne">
+        <div className="cadre mt-12 overflow-hidden">
           <Image
             src={p.image.src}
             alt={`Page d'accueil du site ${p.titre}`}
@@ -75,11 +76,11 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
           </dl>
         </Reveal>
         <Reveal as="div" delai={120} className="lg:col-span-8">
-          <p className="font-titre text-[clamp(22px,2.6vw,30px)] leading-snug tracking-tight">{p.resume}</p>
-          <h2 className="mt-12 text-sm text-gris">Ce que j'ai réalisé</h2>
+          <p className="text-[clamp(20px,2.2vw,26px)] leading-snug tracking-[-0.02em]">{p.resume}</p>
+          <h2 className="mt-12 text-sm font-medium text-gris">Ce que j'ai réalisé</h2>
           <ul className="mt-4">
             {p.details.map((d) => (
-              <li key={d} className="border-t border-ligne py-4 text-[17px] leading-relaxed">{d}</li>
+              <li key={d} className="border-t border-ligne py-4 leading-relaxed text-texte">{d}</li>
             ))}
           </ul>
         </Reveal>
@@ -89,21 +90,21 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
         <section className="mt-28">
           <div className="grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <h2 className="text-sm uppercase tracking-[0.18em] text-gris">Le besoin</h2>
+              <h2 className="text-sm font-medium text-gris">Le besoin</h2>
             </Reveal>
             <Reveal delai={100} className="lg:col-span-8">
-              <p className="font-titre text-[clamp(24px,2.8vw,36px)] leading-snug tracking-[-0.02em]">{p.etude.besoin}</p>
+              <p className="text-[clamp(22px,2.4vw,30px)] leading-snug tracking-[-0.022em]">{p.etude.besoin}</p>
             </Reveal>
           </div>
 
           <div className="mt-20 grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <h2 className="text-sm uppercase tracking-[0.18em] text-gris">Ma démarche</h2>
+              <h2 className="text-sm font-medium text-gris">Ma démarche</h2>
             </Reveal>
             <ol className="lg:col-span-8">
               {p.etude.demarche.map((d, i) => (
-                <Reveal as="li" key={d} delai={i * 70} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-ligne py-5 text-[17px] leading-relaxed">
-                  <span className="font-titre text-accent-clair">{i + 1}.</span>
+                <Reveal as="li" key={d} delai={i * 70} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-ligne py-4 leading-relaxed text-texte">
+                  <span className="text-sm font-medium tabular-nums text-accent-clair">{i + 1}.</span>
                   <span>{d}</span>
                 </Reveal>
               ))}
@@ -122,8 +123,8 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
                 <div
                   className={
                     c.mobile
-                      ? "mx-auto max-w-[300px] overflow-hidden rounded-[28px] border-[6px] border-[#1c1c21] bg-black"
-                      : "overflow-hidden rounded-[4px] border border-ligne"
+                      ? "mx-auto max-w-[300px] overflow-hidden rounded-[28px] border-[6px] border-surface bg-black ring-1 ring-ligne-forte"
+                      : "cadre overflow-hidden"
                   }
                 >
                   <Image src={c.src} alt={`${p.titre} : ${c.legende}`} width={c.largeur} height={c.hauteur} sizes={c.mobile ? "300px" : "(min-width: 768px) 820px, 100vw"} className="h-auto w-full" />
@@ -135,21 +136,21 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
 
           <div className="mt-20 grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <h2 className="text-sm uppercase tracking-[0.18em] text-gris">Le résultat</h2>
+              <h2 className="text-sm font-medium text-gris">Le résultat</h2>
             </Reveal>
             <Reveal delai={100} className="lg:col-span-8">
-              <p className="font-titre text-[clamp(24px,2.8vw,36px)] leading-snug tracking-[-0.02em]">{p.etude.resultat}</p>
+              <p className="text-[clamp(22px,2.4vw,30px)] leading-snug tracking-[-0.022em]">{p.etude.resultat}</p>
             </Reveal>
           </div>
         </section>
       )}
 
       {suivant.slug !== p.slug && (
-        <Link href={`/projets/${suivant.slug}`} className="group mt-24 block border-t border-ligne pt-10">
+        <Link href={`/projets/${suivant.slug}`} className="cadre group mt-24 block p-6 md:p-8">
           <span className="text-sm text-gris">Projet suivant</span>
-          <span className="mt-2 flex items-center justify-between font-titre text-[clamp(36px,6vw,72px)] font-semibold leading-none tracking-[-0.03em]">
+          <span className="mt-2 flex items-center justify-between text-[clamp(32px,4.8vw,56px)] font-semibold leading-none tracking-[-0.035em]">
             {suivant.titre}
-            <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
+            <Fleche sens="droite" className="text-gris transition-transform duration-300 group-hover:translate-x-2 group-hover:text-encre" />
           </span>
         </Link>
       )}

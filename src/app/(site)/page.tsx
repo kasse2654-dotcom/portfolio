@@ -1,14 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition, type CSSProperties } from "react";
+import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { Galerie } from "@/components/Galerie";
 import { Reveal } from "@/components/Reveal";
 import { LecteurVideo } from "@/components/LecteurVideo";
+import { Fleche } from "@/components/Fleche";
 import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, videos } from "@/content/site";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
-const conteneur = "mx-auto max-w-[1320px] px-5 md:px-10";
-const etiquette = "text-xs uppercase tracking-[0.18em] text-gris";
+const conteneur = "mx-auto max-w-[1280px] px-5 md:px-8";
+const titreSection = "text-[clamp(32px,4.4vw,48px)] font-semibold leading-[1.08] tracking-[-0.032em] text-balance";
+const puce = "inline-flex items-center gap-2 rounded-full border border-ligne-forte bg-surface/60 px-3 py-1 text-xs font-medium text-gris";
+const boutonPrincipal = "inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-fonce";
+const boutonSecondaire = "inline-flex items-center gap-2 rounded-lg border border-ligne-forte bg-surface/40 px-4 py-2.5 text-sm font-medium text-encre transition-colors duration-150 hover:border-gris-3 hover:bg-surface";
+
+/* En-tête de section : titre à gauche, précision discrète à droite */
+function EnTete({ titre, note }: { titre: ReactNode; note: string }) {
+  return (
+    <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-4 md:mb-16">
+      <h2 className={titreSection}>{titre}</h2>
+      <p className="text-sm text-gris">{note}</p>
+    </Reveal>
+  );
+}
 
 export default async function Accueil() {
   const [identite, aPropos, competences, creations, marketing, { etapes: parcours, certification }, projets] = await Promise.all([
@@ -20,126 +34,125 @@ export default async function Accueil() {
     lireParcours(),
     lireProjets(),
   ]);
-  const bandeau = ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Photoshop", "Illustrator", "Figma", "Marketing digital", "Montage vidéo"];
+  const outils = ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Photoshop", "Illustrator", "Figma", "Marketing digital", "Montage vidéo"];
+  const enLigne = projets.filter((p) => !p.statut.startsWith("Concept"));
+  const concepts = projets.filter((p) => p.statut.startsWith("Concept"));
 
   return (
     <div id="haut">
       {/* ================= ACCUEIL ================= */}
-      <section className={`${conteneur} grid min-h-[100svh] items-end gap-10 pb-14 pt-28 lg:grid-cols-12 lg:pb-20`}>
-        <div className="order-2 lg:order-1 lg:col-span-7">
-          <p className="entree mb-6 flex items-center gap-3 text-sm text-gris" style={delai(100)}>
-            <span className="size-2 rounded-full bg-emerald-400" />
-            {identite.disponibilite} · Dakar
-          </p>
-          <h1 className="font-titre text-[clamp(64px,11.5vw,176px)] font-semibold leading-[0.86] tracking-[-0.045em]">
-            <span className="ligne"><span style={delai(150)}>Moussa</span></span>
-            <span className="ligne"><span style={delai(260)}>Kassé</span></span>
-          </h1>
-          <p className="entree mt-8 font-titre text-[clamp(20px,2.2vw,28px)] tracking-tight" style={delai(520)}>
-            Développeur web <span className="text-gris">&amp;</span> designer graphique
-          </p>
-          <div className="entree mt-10 flex flex-wrap gap-3" style={delai(650)}>
-            <Link href="/#projets" className="rounded-full bg-accent px-7 py-4 font-medium text-white transition-colors hover:bg-accent-fonce">
-              Voir les projets
-            </Link>
-            <a href={identite.cv} download className="rounded-full border border-ligne px-7 py-4 font-medium transition-colors hover:border-encre">
-              Télécharger le CV
-            </a>
+      <section className="halo relative">
+        <div className={`${conteneur} grid items-center gap-12 pb-20 pt-32 md:pt-40 lg:grid-cols-12 lg:gap-16 lg:pb-28`}>
+          <div className="lg:col-span-7">
+            <p className={`entree ${puce}`} style={delai(80)}>
+              <span className="size-2 rounded-full bg-succes" />
+              {identite.disponibilite} · Dakar
+            </p>
+            <h1 className="mt-6 text-[clamp(48px,7.2vw,88px)] font-semibold leading-[1.02] tracking-[-0.04em]">
+              <span className="ligne"><span style={delai(140)}>Moussa Kassé</span></span>
+            </h1>
+            <p className="entree mt-6 max-w-[34ch] text-[clamp(18px,1.8vw,21px)] leading-snug tracking-[-0.012em] text-gris" style={delai(380)}>
+              <span className="text-encre">{identite.titre}.</span> Étudiant en Internet Management et Multimédia ({identite.formation}).
+            </p>
+            <div className="entree mt-10 flex flex-wrap gap-3" style={delai(500)}>
+              <Link href="/#projets" className={boutonPrincipal}>
+                Voir les projets <Fleche sens="droite" />
+              </Link>
+              <a href={identite.cv} download className={boutonSecondaire}>
+                Télécharger le CV
+              </a>
+            </div>
           </div>
+
+          <figure className="entree lg:col-span-5" style={delai(240)}>
+            <div className="cadre mx-auto max-w-[360px] overflow-hidden p-2 sm:max-w-[420px] lg:max-w-none">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+                <Image src={identite.photo} alt="Portrait de Moussa Kassé" fill priority sizes="(min-width: 1024px) 480px, 420px" className="portrait object-cover" />
+              </div>
+              <figcaption className="flex items-center justify-between px-2 pb-1 pt-3 text-xs text-gris">
+                <span className="text-texte">{identite.nom}</span>
+                <span>Dakar, Sénégal</span>
+              </figcaption>
+            </div>
+          </figure>
         </div>
 
-        <figure className="entree order-1 lg:order-2 lg:col-span-5" style={delai(250)}>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[300px] overflow-hidden rounded-[4px] sm:max-w-[420px] lg:max-w-none">
-            <Image
-              src={identite.photo}
-              alt="Portrait de Moussa Kassé"
-              fill
-              priority
-              sizes="(min-width: 1024px) 520px, 420px"
-              className="portrait object-cover"
-            />
+        {/* Outils : bandeau discret qui défile, fondu sur les bords */}
+        <div className="overflow-hidden border-y border-ligne py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]" aria-hidden>
+          <div className="bandeau flex w-max gap-12 whitespace-nowrap text-[15px] font-medium tracking-[-0.01em] text-gris-3">
+            {[...outils, ...outils].map((mot, i) => (
+              <span key={i}>{mot}</span>
+            ))}
           </div>
-        </figure>
+        </div>
       </section>
 
-      {/* Bandeau qui défile */}
-      <div className="overflow-hidden border-y border-ligne py-6" aria-hidden>
-        <div className="bandeau flex w-max gap-12 whitespace-nowrap font-titre text-[clamp(28px,4vw,56px)] font-medium tracking-tight">
-          {[...bandeau, ...bandeau].map((mot, i) => (
-            <span key={i} className={i % 2 ? "text-gris/40" : ""}>
-              {mot} <span className="ml-12 text-accent">·</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* ================= PROJETS ================= */}
-      <section id="projets" className={`${conteneur} py-28 md:py-40`}>
-        <Reveal className="mb-14 flex items-end justify-between">
-          <h2 className="font-titre text-[clamp(44px,7vw,96px)] font-semibold leading-none tracking-[-0.04em]">Projets</h2>
-          <span className={etiquette}>Sites en ligne · Concepts</span>
-        </Reveal>
+      <section id="projets" className={`${conteneur} py-24 md:py-32`}>
+        <EnTete titre="Projets" note="Sites en ligne et concepts" />
 
-        <div className="grid gap-20 md:gap-28">
-          {projets.filter((p) => !p.statut.startsWith("Concept")).map((p) => (
-            <article key={p.slug}>
-              <Reveal variante="devoile">
-                <Link
-                  href={`/projets/${p.slug}`}
-                  data-curseur="Voir"
-                  className="group block overflow-hidden rounded-[4px] bg-fond-2"
-                  aria-label={`Voir le projet ${p.titre}`}
-                >
-                  <ViewTransition name={`projet-${p.slug}`}>
-                    <Image
-                      src={p.image.src}
-                      alt={`Page d'accueil du site ${p.titre}`}
-                      width={p.image.largeur}
-                      height={p.image.hauteur}
-                      sizes="(min-width: 1320px) 1240px, 100vw"
-                      className="h-auto w-full transition-transform duration-[1.4s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
-                    />
-                  </ViewTransition>
-                </Link>
-              </Reveal>
-              <Reveal delai={100} className="mt-6 flex flex-wrap items-end justify-between gap-4 border-b border-ligne pb-6">
-                <Link href={`/projets/${p.slug}`} className="font-titre text-[clamp(32px,4.5vw,60px)] font-semibold leading-none tracking-[-0.035em] transition-colors hover:text-accent-clair">
-                  {p.titre}
-                </Link>
-                <div className="flex items-center gap-6 text-sm">
-                  <span className={p.enCours ? "text-amber-300" : "text-accent-clair"}>{p.enCours ? "En développement" : p.statut.split(" · ")[0]}</span>
-                  <span className="text-gris">{p.techno.slice(0, 2).join(" · ")}</span>
-                  {p.lien && (
-                    <a href={p.lien} target="_blank" rel="noopener noreferrer" className="lien-trait">
-                      Site ↗
-                    </a>
-                  )}
-                </div>
-              </Reveal>
-            </article>
-          ))}
-        </div>
-        {/* Concepts : boutiques conçues et développées de A à Z */}
-        <div className="mt-24 grid gap-10 md:grid-cols-2">
-          {projets.filter((p) => p.statut.startsWith("Concept")).map((p, i) => (
-            <Reveal key={p.slug} delai={i * 100}>
-              <Link href={`/projets/${p.slug}`} data-curseur="Voir" className="group block overflow-hidden rounded-[4px] bg-fond-2" aria-label={`Voir le projet ${p.titre}`}>
+        <div className="grid gap-8">
+          {enLigne.map((p) => (
+            <Reveal as="article" key={p.slug} className="cadre group overflow-hidden">
+              <Link href={`/projets/${p.slug}`} className="block overflow-hidden border-b border-ligne" aria-label={`Voir le projet ${p.titre}`}>
                 <ViewTransition name={`projet-${p.slug}`}>
                   <Image
                     src={p.image.src}
                     alt={`Page d'accueil du site ${p.titre}`}
                     width={p.image.largeur}
                     height={p.image.hauteur}
-                    sizes="(min-width: 768px) 620px, 100vw"
-                    className="h-auto w-full transition-transform duration-[1.4s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+                    sizes="(min-width: 1280px) 1216px, 100vw"
+                    className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.015]"
                   />
                 </ViewTransition>
               </Link>
-              <div className="mt-5 flex items-end justify-between gap-4 border-b border-ligne pb-5">
-                <Link href={`/projets/${p.slug}`} className="font-titre text-[clamp(26px,3vw,40px)] font-semibold leading-none tracking-[-0.03em] transition-colors hover:text-accent-clair">
+              <div className="flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
+                <div>
+                  <Link href={`/projets/${p.slug}`} className="text-xl font-semibold tracking-[-0.02em] transition-colors hover:text-accent-clair md:text-2xl">
+                    {p.titre}
+                  </Link>
+                  <p className="mt-1 max-w-[60ch] text-sm text-gris">{p.resume}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={puce}>
+                    <span className={`size-1.5 rounded-full ${p.enCours ? "bg-amber-400" : "bg-succes"}`} />
+                    {p.enCours ? "En développement" : p.statut.split(" · ")[0]}
+                  </span>
+                  {p.techno.slice(0, 2).map((t) => (
+                    <span key={t} className={puce}>{t}</span>
+                  ))}
+                  {p.lien && (
+                    <a href={p.lien} target="_blank" rel="noopener noreferrer" className={`${boutonSecondaire} ml-1 py-1.5`}>
+                      Site <Fleche />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Concepts : boutiques conçues et développées de A à Z */}
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          {concepts.map((p, i) => (
+            <Reveal as="article" key={p.slug} delai={i * 80} className="cadre group overflow-hidden">
+              <Link href={`/projets/${p.slug}`} className="block overflow-hidden border-b border-ligne" aria-label={`Voir le projet ${p.titre}`}>
+                <ViewTransition name={`projet-${p.slug}`}>
+                  <Image
+                    src={p.image.src}
+                    alt={`Page d'accueil du site ${p.titre}`}
+                    width={p.image.largeur}
+                    height={p.image.hauteur}
+                    sizes="(min-width: 768px) 600px, 100vw"
+                    className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.02]"
+                  />
+                </ViewTransition>
+              </Link>
+              <div className="flex items-center justify-between gap-4 p-5">
+                <Link href={`/projets/${p.slug}`} className="text-lg font-semibold tracking-[-0.02em] transition-colors hover:text-accent-clair">
                   {p.titre}
                 </Link>
-                <span className="text-sm text-gris">{p.statut}</span>
+                <span className={puce}>{p.statut}</span>
               </div>
             </Reveal>
           ))}
@@ -147,49 +160,38 @@ export default async function Accueil() {
       </section>
 
       {/* ================= CRÉATIONS ================= */}
-      <section id="creations" className="bg-fond-2 py-28 md:py-40">
+      <section id="creations" className="border-t border-ligne py-24 md:py-32">
         <div className={conteneur}>
-          <Reveal className="mb-14 flex items-end justify-between">
-            <h2 className="font-titre text-[clamp(44px,7vw,96px)] font-semibold leading-none tracking-[-0.04em]">Créations</h2>
-            <span className={etiquette}>Affiches · Logos · Flyers</span>
-          </Reveal>
+          <EnTete titre="Créations" note="Affiches, logos, flyers" />
           <Galerie creations={creations} />
         </div>
       </section>
 
       {/* ================= VIDÉO ================= */}
-      <section id="video" className={`${conteneur} py-28 md:py-40`}>
-        <Reveal className="mb-14 flex items-end justify-between">
-          <h2 className="font-titre text-[clamp(44px,7vw,96px)] font-semibold leading-none tracking-[-0.04em]">Vidéo</h2>
-          <span className={etiquette}>Montage</span>
-        </Reveal>
-        {videos.map((v) => (
-          <Reveal key={v.src} variante="devoile">
-            <LecteurVideo src={v.src} affiche={v.affiche} titre={v.titre} />
-            <p className="mt-4 flex justify-between text-sm text-gris">
-              <span className="text-encre">{v.titre}</span>
-              <span>{v.type}</span>
-            </p>
-          </Reveal>
-        ))}
+      <section id="video" className="border-t border-ligne py-24 md:py-32">
+        <div className={conteneur}>
+          <EnTete titre="Vidéo" note="Montage" />
+          {videos.map((v) => (
+            <Reveal key={v.src} className="cadre overflow-hidden p-2">
+              <LecteurVideo src={v.src} affiche={v.affiche} titre={v.titre} />
+              <p className="flex justify-between px-2 pb-1 pt-3 text-sm text-gris">
+                <span className="text-texte">{v.titre}</span>
+                <span>{v.type}</span>
+              </p>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* ================= MARKETING DIGITAL ================= */}
-      <section id="marketing" className="border-t border-ligne bg-fond-2">
-        <div className={`${conteneur} py-28 md:py-40`}>
-          <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-titre text-[clamp(44px,7vw,96px)] font-semibold leading-none tracking-[-0.04em]">
-              Marketing
-              <br />
-              digital
-            </h2>
-            <span className={etiquette}>Contenus · Réseaux · Vidéo</span>
-          </Reveal>
+      <section id="marketing" className="border-t border-ligne py-24 md:py-32">
+        <div className={conteneur}>
+          <EnTete titre="Marketing digital" note="Contenus, réseaux, vidéo" />
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Vidéo verticale réalisée pour les réseaux sociaux */}
-            <Reveal variante="devoile" className="lg:col-span-5">
-              <figure className="mx-auto w-full max-w-[340px]">
-                <div className="overflow-hidden rounded-[28px] border-[6px] border-[#1c1c21] bg-black shadow-[0_40px_120px_-40px_rgba(47,91,234,.45)]">
+            <Reveal className="lg:col-span-5">
+              <figure className="mx-auto w-full max-w-[320px]">
+                <div className="overflow-hidden rounded-[28px] border-[6px] border-surface bg-black shadow-[0_32px_64px_-24px_rgb(47_91_234_/_0.35)] ring-1 ring-ligne-forte">
                   <video
                     src="/videos/rabs-reseaux-9x16.mp4"
                     poster="/videos/rabs-reseaux-9x16.webp"
@@ -206,14 +208,14 @@ export default async function Accueil() {
               </figure>
             </Reveal>
 
-            <ul className="lg:col-span-7">
+            <ul className="cadre divide-y divide-ligne overflow-hidden lg:col-span-7">
               {marketing.map((m, i) => (
-                <Reveal as="li" key={m.titre} delai={i * 80} className="grid gap-2 border-t border-ligne py-7 last:border-b sm:grid-cols-[1fr_auto] sm:gap-8">
+                <Reveal as="li" key={m.titre} delai={i * 60} className="grid gap-3 p-5 sm:grid-cols-[1fr_auto] sm:gap-8 md:p-6">
                   <div>
-                    <p className="font-titre text-[clamp(24px,2.6vw,34px)] font-medium leading-tight tracking-[-0.03em]">{m.titre}</p>
-                    <p className="mt-2 max-w-[44ch] text-gris">{m.texte}</p>
+                    <p className="text-lg font-semibold tracking-[-0.02em]">{m.titre}</p>
+                    <p className="mt-1 max-w-[52ch] text-sm text-gris">{m.texte}</p>
                   </div>
-                  <p className="text-sm text-accent-clair sm:pt-2 sm:text-right">{m.preuve}</p>
+                  <p className="self-start text-sm font-medium text-accent-clair sm:text-right">{m.preuve}</p>
                 </Reveal>
               ))}
             </ul>
@@ -222,50 +224,51 @@ export default async function Accueil() {
       </section>
 
       {/* ================= À PROPOS ================= */}
-      <section id="a-propos" className="border-t border-ligne">
-        <div className={`${conteneur} py-28 md:py-40`}>
-          <p className={`${etiquette} mb-10`}>À propos</p>
+      <section id="a-propos" className="border-t border-ligne py-24 md:py-32">
+        <div className={conteneur}>
           <Reveal>
-            <p className="max-w-[18ch] font-titre text-[clamp(34px,5.2vw,72px)] font-medium leading-[1.02] tracking-[-0.035em]">
-              {aPropos.phrase}
-            </p>
+            <h2 className="max-w-[22ch] text-[clamp(28px,4vw,44px)] font-semibold leading-[1.15] tracking-[-0.03em] text-balance">
+              <span className="text-gris">À propos.</span> {aPropos.phrase}
+            </h2>
           </Reveal>
 
-          <div className="mt-20 grid gap-14 md:grid-cols-12">
+          <div className="mt-16 grid gap-6 md:grid-cols-12">
             <Reveal className="md:col-span-5">
-              <p className="text-lg leading-relaxed text-gris">{aPropos.texte}</p>
+              <p className="max-w-[60ch] text-[17px] leading-relaxed text-gris">{aPropos.texte}</p>
             </Reveal>
-            <Reveal delai={100} className="grid gap-10 sm:grid-cols-2 md:col-span-6 md:col-start-7">
-              <div>
-                <p className={`${etiquette} mb-4`}>Formation</p>
+            <Reveal delai={80} className="cadre p-5 md:col-span-4 md:p-6">
+              <h3 className="text-sm font-medium text-gris">Formation</h3>
+              <ul className="mt-4 space-y-4">
                 {parcours.map((p) => (
-                  <p key={p.titre} className="mb-3 leading-snug">
+                  <li key={p.titre} className="leading-snug">
                     {p.titre}
-                    <span className="block text-sm text-gris">{p.periode}</span>
-                  </p>
+                    <span className="mt-1 block text-sm text-gris">{p.periode}</span>
+                  </li>
                 ))}
-                <p className="leading-snug">
+                <li className="leading-snug">
                   {certification.titre}
-                  <span className="block text-sm text-gris">{certification.organisme}</span>
-                </p>
-              </div>
-              <div>
-                <p className={`${etiquette} mb-4`}>Langues</p>
+                  <span className="mt-1 block text-sm text-gris">{certification.organisme}</span>
+                </li>
+              </ul>
+            </Reveal>
+            <Reveal delai={140} className="cadre p-5 md:col-span-3 md:p-6">
+              <h3 className="text-sm font-medium text-gris">Langues</h3>
+              <ul className="mt-4 divide-y divide-ligne">
                 {aPropos.langues.map((l) => (
-                  <p key={l.langue} className="mb-3 flex justify-between border-b border-ligne pb-3">
+                  <li key={l.langue} className="flex justify-between py-3 first:pt-0">
                     {l.langue} <span className="text-gris">{l.niveau}</span>
-                  </p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Reveal>
           </div>
 
-          {/* Compétences, sans phrases : juste les outils */}
-          <div id="competences" className="mt-28 grid gap-px overflow-hidden rounded-[4px] bg-ligne sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          {/* Compétences : grille à filets fins, sans phrases */}
+          <div id="competences" className="mt-6 grid gap-px overflow-hidden rounded-xl border border-ligne-forte bg-ligne sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {competences.map((c, i) => (
-              <Reveal key={c.domaine} delai={i * 60} className="bg-fond p-6">
-                <p className="font-titre text-lg font-medium tracking-tight">{c.domaine}</p>
-                <ul className="mt-4 space-y-1.5 text-sm text-gris">
+              <Reveal key={c.domaine} delai={i * 50} className="bg-fond-2 p-5">
+                <p className="font-semibold tracking-[-0.015em]">{c.domaine}</p>
+                <ul className="mt-3 space-y-1 text-sm text-gris">
                   {c.outils.map((o) => (
                     <li key={o}>{o}</li>
                   ))}
@@ -277,28 +280,26 @@ export default async function Accueil() {
       </section>
 
       {/* ================= CONTACT ================= */}
-      <section id="contact" className="bg-accent text-white">
-        <div className={`${conteneur} py-28 md:py-40`}>
-          <Reveal>
-            <h2 className="font-titre text-[clamp(56px,10vw,150px)] font-semibold leading-[0.88] tracking-[-0.045em]">
-              Travaillons
-              <br />
-              ensemble.
-            </h2>
-          </Reveal>
-          <Reveal delai={120} className="mt-14">
-            <a href={`mailto:${identite.email}`} className="group inline-flex items-center gap-4 font-titre text-[clamp(22px,3.4vw,44px)] tracking-tight">
-              <span className="lien-trait">{identite.email}</span>
-              <span className="transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
+      <section id="contact" className={`${conteneur} pb-24 md:pb-32`}>
+        <Reveal className="cadre halo relative overflow-hidden px-6 py-16 text-center md:px-12 md:py-24">
+          <h2 className="mx-auto text-[clamp(40px,6.4vw,72px)] font-semibold leading-[1.02] tracking-[-0.04em]">
+            Travaillons ensemble.
+          </h2>
+          <p className="mx-auto mt-4 max-w-[40ch] text-[17px] text-gris">Stage, mission ou projet : écrivez-moi.</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <a href={`mailto:${identite.email}`} className={boutonPrincipal}>
+              {identite.email} <Fleche />
             </a>
-          </Reveal>
-          <Reveal delai={200} className="mt-16 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/25 pt-8 text-lg">
-            <a href={identite.whatsapp.lien} target="_blank" rel="noopener noreferrer" className="lien-trait">WhatsApp · {identite.whatsapp.affichage}</a>
-            <a href={identite.linkedin} target="_blank" rel="noopener noreferrer" className="lien-trait">LinkedIn</a>
-            <a href={identite.github} target="_blank" rel="noopener noreferrer" className="lien-trait">GitHub</a>
-            <a href={identite.cv} download className="lien-trait">CV (PDF)</a>
-          </Reveal>
-        </div>
+            <a href={identite.whatsapp.lien} target="_blank" rel="noopener noreferrer" className={boutonSecondaire}>
+              WhatsApp · {identite.whatsapp.affichage}
+            </a>
+          </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gris">
+            <a href={identite.linkedin} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">LinkedIn</a>
+            <a href={identite.github} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">GitHub</a>
+            <a href={identite.cv} download className="lien-trait hover:text-encre">CV (PDF)</a>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

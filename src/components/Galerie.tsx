@@ -49,13 +49,12 @@ export function Galerie({ creations }: { creations: Creation[] }) {
             <button
               type="button"
               onClick={() => ouvrir(i)}
-              data-curseur="Agrandir"
-              className="group block w-full text-left"
+                            className="group block w-full text-left"
               aria-label={`Agrandir : ${c.titre}`}
             >
               <div
-                className={`overflow-hidden rounded-[4px] ${
-                  c.fond === "clair" ? "bg-white p-6" : c.fond === "sombre" ? "bg-black" : "bg-fond-2"
+                className={`overflow-hidden rounded-xl border border-ligne-forte ${
+                  c.fond === "clair" ? "bg-white p-6" : c.fond === "sombre" ? "bg-black" : "bg-surface"
                 }`}
               >
                 {actif !== i ? (
@@ -73,8 +72,8 @@ export function Galerie({ creations }: { creations: Creation[] }) {
                   <div style={{ aspectRatio: `${c.image.largeur} / ${c.image.hauteur}` }} />
                 )}
               </div>
-              <div className="mt-3 flex items-baseline justify-between gap-4">
-                <span className="font-medium">{c.titre}</span>
+              <div className="mt-3 flex items-baseline justify-between gap-4 px-1">
+                <span className="font-medium tracking-[-0.01em]">{c.titre}</span>
                 <span className="text-right text-sm text-gris">{c.type}</span>
               </div>
             </button>
@@ -87,7 +86,7 @@ export function Galerie({ creations }: { creations: Creation[] }) {
           role="dialog"
           aria-modal="true"
           aria-label={courant.titre}
-          className="fixed inset-0 z-[55] flex flex-col bg-fond/95 backdrop-blur-sm"
+          className="fixed inset-0 z-[55] flex flex-col bg-fond"
           onClick={fermer}
         >
           <div className="flex items-center justify-between px-5 py-4 text-sm md:px-8">
@@ -95,7 +94,7 @@ export function Galerie({ creations }: { creations: Creation[] }) {
               <span className="font-medium">{courant.titre}</span>
               <span className="ml-3 text-gris">{courant.type}</span>
             </span>
-            <button type="button" onClick={fermer} className="lien-trait min-h-11 px-2" autoFocus>
+            <button type="button" onClick={fermer} className="min-h-11 rounded-lg border border-ligne-forte px-4 text-gris transition-colors hover:text-encre" autoFocus>
               Fermer
             </button>
           </div>
@@ -108,16 +107,16 @@ export function Galerie({ creations }: { creations: Creation[] }) {
                 height={courant.image.hauteur}
                 sizes="90vw"
                 onClick={(e) => e.stopPropagation()}
-                className={`max-h-full w-auto max-w-full rounded-[4px] object-contain ${courant.fond === "clair" ? "bg-white p-6" : ""}`}
+                className={`max-h-full w-auto max-w-full rounded-xl object-contain ${courant.fond === "clair" ? "bg-white p-6" : ""}`}
                 priority
               />
             </ViewTransition>
           </div>
           <div className="flex justify-center gap-3 pb-6" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => aller(-1)} className="min-h-11 rounded-full border border-ligne px-5 text-sm hover:border-gris">
+            <button type="button" onClick={() => aller(-1)} className="min-h-11 rounded-lg border border-ligne-forte bg-surface/40 px-4 text-sm transition-colors hover:bg-surface">
               ← Précédente
             </button>
-            <button type="button" onClick={() => aller(1)} className="min-h-11 rounded-full border border-ligne px-5 text-sm hover:border-gris">
+            <button type="button" onClick={() => aller(1)} className="min-h-11 rounded-lg border border-ligne-forte bg-surface/40 px-4 text-sm transition-colors hover:bg-surface">
               Suivante →
             </button>
           </div>
