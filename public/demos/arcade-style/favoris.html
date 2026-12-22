@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes favoris — ARCADE STYLE</title>
+  <meta name="description" content="Retrouvez vos produits favoris ARCADE STYLE et ajoutez-les au panier quand vous êtes prêt.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="favorites">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="topbar" id="site-topbar"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher les produits et le panier.</p></noscript>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-head">
+        <h1>Mes favoris</h1>
+        <p id="favorites-count" role="status" aria-live="polite"></p>
+      </div>
+      <section class="section" aria-label="Produits favoris">
+        <div class="grid-products" id="favorites-grid"></div>
+        <div class="empty-state" id="favorites-empty" hidden>
+          <h2>Aucun favori pour l'instant</h2>
+          <p>Clique sur le cœur d'un produit pour le retrouver ici. Tes favoris sont gardés sur cet appareil.</p>
+          <a class="btn" href="boutique.html">Découvrir la boutique</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

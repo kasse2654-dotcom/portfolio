@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAKAR STYLE · boutique de démonstration</title>
+<meta name="claude:search" content="Maquette de boutique mobile DAKAR STYLE, en noir, blanc cassé et turquoise. On découvre une chemise en 3D devant un soleil turquoise, on ouvre une fiche produit, on choisit sa taille et on remplit un panier de démonstration. Ressemble à une petite boutique de mode urbaine.">
+<meta name="description" content="DAKAR STYLE, maquette de boutique mobile : basiques et accessoires pensés pour les rues de Dakar. Marque fictive, aucun achat réel.">
+<meta name="theme-color" content="#0c0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Concept : boutique mobile d'abord. Noir profond pour l'accueil, le panier et le contact,
+   blanc cassé pour les produits, turquoise réservé au soleil, aux prix d'action et aux accents. */
+:root {
+  --ink: #0c0d0d; --ink-2: #17191a; --ink-3: #222526;
+  --paper: #f4f2ec; --paper-2: #e9e6dd;
+  --mute: #5d625f; --mute-ink: #a9afac;
+  --teal: #19c2b0; --teal-deep: #0b7f73;
+  --line: #d4d0c5; --line-ink: #2f3334;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: max(18px, env(safe-area-inset-left)); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; font-weight: 700; font-size: 1rem; text-decoration: none; transition: transform .2s var(--ease), background .2s; }
+.btn:active { transform: scale(.98); }
+.btn-teal { background: var(--teal); color: var(--ink); }
+.btn-teal:hover { background: #33d6c5; }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--ink-3); }
+.btn-ghost { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line-ink); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--paper); }
+</style>
+</head>
+<body>
+
+<style>
+.top { position: sticky; top: 0; z-index: 30; background: var(--ink); color: var(--paper); border-bottom: 1px solid var(--line-ink); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.logo { font-family: var(--display); font-weight: 900; font-size: 1.05rem; letter-spacing: .24em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.logo i { width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
+.nav { display: none; gap: 30px; }
+.nav a { text-decoration: none; font-size: .95rem; font-weight: 500; color: var(--mute-ink); transition: color .2s; }
+.nav a:hover { color: var(--paper); }
+.acts { display: flex; gap: 8px; }
+.ic { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; justify-content: center; border-radius: 999px; background: var(--ink-2); border: 1px solid var(--line-ink); }
+.ic:hover { border-color: var(--teal); }
+.count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--teal); color: var(--ink); font-size: .78rem; font-weight: 700; display: inline-grid; place-items: center; }
+.count.pop { animation: pop .4s var(--ease); }
+@keyframes pop { 50% { transform: scale(1.35); } }
+.mnav { display: none; border-top: 1px solid var(--line-ink); }
+.mnav.open { display: block; }
+.mnav a { display: block; padding: 16px 18px; font-family: var(--display); font-weight: 800; font-size: 1.4rem; text-decoration: none; border-bottom: 1px solid var(--line-ink); }
+@media (min-width: 880px) { .nav { display: flex; } #menu-btn { display: none; } .mnav, .mnav.open { display: none; } }
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="DAKAR STYLE, accueil"><i aria-hidden="true"></i>DAKAR STYLE</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#boutique">Boutique</a><a href="#nouveautes">Nouveautés</a><a href="#marque">La marque</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="acts">
+      <button class="ic" id="cart-btn" type="button" aria-label="Ouvrir le panier de démonstration" aria-controls="panier">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="count" id="cart-count">0</span>
+      </button>
+      <button class="ic" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu mobile">
+    <a href="#boutique">Boutique</a><a href="#nouveautes">Nouveautés</a><a href="#marque">La marque</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<style>
+.hero { background: var(--ink); color: var(--paper); overflow: hidden; }
+.hero .wrap { display: grid; gap: 8px; padding-block: 28px 48px; align-items: center; }
+.hero h1 { font-size: clamp(2.9rem, 12vw, 6.4rem); font-weight: 900; letter-spacing: -0.045em; line-height: .92; animation: monte .9s var(--ease) both; }
+.hero .lead { margin-top: 18px; color: var(--mute-ink); max-width: 42ch; font-size: 1.06rem; animation: monte .9s .1s var(--ease) both; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; animation: monte .9s .18s var(--ease) both; }
+.vitrine { position: relative; aspect-ratio: 1 / 1; width: min(100%, 520px); margin: 0 auto; order: -1; animation: apparait 1.2s var(--ease) both; }
+.vitrine canvas, .vitrine img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vitrine img { object-fit: contain; transition: opacity .6s var(--ease); }
+.vitrine.is-3d img { opacity: 0; }
+.prix-vedette { position: absolute; right: 4%; bottom: 10%; background: var(--paper); color: var(--ink); border-radius: 14px; padding: 10px 14px; font-size: .85rem; line-height: 1.3; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.prix-vedette b { display: block; font-family: var(--display); font-size: 1.05rem; }
+@keyframes monte { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes apparait { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+@media (min-width: 880px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; padding-block: 56px 80px; gap: 40px; } .vitrine { order: 0; } }
+</style>
+<section class="hero" id="accueil" aria-labelledby="titre">
+  <div class="wrap">
+    <div>
+      <h1 id="titre">Le style qui vous ressemble.</h1>
+      <p class="lead">Des basiques soignés et des accessoires du quotidien, pensés pour les rues de Dakar : coupes nettes, matières confortables, noir profond et blanc cassé.</p>
+      <div class="cta">
+        <a class="btn btn-teal" href="#boutique">Découvrir la collection</a>
+        <a class="btn btn-ghost" href="#contact">Nous contacter</a>
+      </div>
+    </div>
+    <figure class="vitrine" data-vitrine3d>
+      <img src="assets/produits/vitrine.jpg" alt="Chemise blanc cassé sur un cintre, devant un soleil turquoise" width="1000" height="1000" fetchpriority="high">
+      <figcaption class="prix-vedette">Chemise Urban<b>15 000 FCFA</b></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.section { padding-block: 64px; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 24px; margin-bottom: 28px; }
+.head h2 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 900; }
+.head p { color: var(--mute); max-width: 40ch; }
+.grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+.carte { display: flex; flex-direction: column; text-align: left; background: none; border: 0; padding: 0; }
+.carte .img { position: relative; overflow: hidden; border-radius: 16px; background: var(--paper-2); aspect-ratio: 4 / 5; }
+.carte .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.carte:hover .img img { transform: scale(1.04); }
+.carte .plus { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 1.3rem; transition: transform .3s var(--ease), background .2s; }
+.carte:hover .plus { transform: rotate(90deg); background: var(--teal-deep); }
+.badge { position: absolute; top: 10px; left: 10px; background: var(--teal); color: var(--ink); font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.carte h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 12px; }
+.carte .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--mute); font-size: .9rem; margin-top: 2px; }
+.carte .meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (min-width: 760px) { .grille { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } .section { padding-block: 96px; } }
+</style>
+<section class="section" id="boutique" aria-labelledby="t-boutique">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-boutique">La boutique</h2>
+      <p>Quatre pièces de la collection de démonstration. Touchez une pièce pour choisir taille et couleur.</p>
+    </div>
+    <div class="grille" id="grille"></div>
+  </div>
+</section>
+
+<style>
+.news { background: var(--paper-2); }
+.duo { display: grid; gap: 18px; }
+.vedette { display: grid; background: var(--paper); border-radius: 20px; overflow: hidden; }
+.vedette img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--paper-2); }
+.vedette .txt { padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+.vedette h3 { font-size: 1.6rem; font-weight: 900; }
+.vedette p { color: var(--mute); }
+.vedette .bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.vedette .bas b { font-family: var(--display); font-size: 1.2rem; }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; gap: 24px; } }
+</style>
+<section class="section news" id="nouveautes" aria-labelledby="t-news">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-news">Nos nouveautés</h2>
+      <p>Les dernières pièces mises en avant dans la collection.</p>
+    </div>
+    <div class="duo" id="duo"></div>
+  </div>
+</section>
+
+<style>
+.marque .wrap { display: grid; gap: 28px; align-items: center; }
+.marque figure { margin: 0; border-radius: 20px; overflow: hidden; background: var(--paper-2); }
+.marque h2 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 900; }
+.marque p.intro { color: var(--mute); max-width: 52ch; margin-top: 14px; }
+.principes { margin: 26px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.principes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.principes li::before { content: ""; width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; background: var(--teal); }
+.principes b { display: block; font-family: var(--display); font-size: 1.08rem; }
+.principes span { color: var(--mute); }
+@media (min-width: 880px) { .marque .wrap { grid-template-columns: 1fr 1fr; gap: 64px; } }
+</style>
+<section class="section marque" id="marque" aria-labelledby="t-marque">
+  <div class="wrap">
+    <figure><img src="assets/produits/ensemble.jpg" alt="La collection posée à plat : T-shirt noir, chemise blanc cassé, sneakers et sac noir" width="1000" height="1000" loading="lazy"></figure>
+    <div>
+      <h2 id="t-marque">Inspirée par les rues de Dakar</h2>
+      <p class="intro">DAKAR STYLE est une marque fictive imaginée pour cette démonstration. Son univers s'inspire du style urbain contemporain de Dakar : des vêtements simples à porter, des lignes épurées et un contraste franc entre le noir et le blanc cassé.</p>
+      <ul class="principes">
+        <li><div><b>Des coupes simples</b><span>Des pièces faciles à combiner entre elles.</span></div></li>
+        <li><div><b>Une palette courte</b><span>Noir profond, blanc cassé et une touche de turquoise.</span></div></li>
+        <li><div><b>Pensée pour le téléphone</b><span>Une boutique lisible et rapide à parcourir sur mobile.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact { background: var(--ink); color: var(--paper); }
+.contact .wrap { display: grid; gap: 32px; }
+.contact h2 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 900; }
+.contact .lead { color: var(--mute-ink); margin-top: 14px; max-width: 42ch; }
+.contact dl { margin: 24px 0 0; display: grid; gap: 14px; }
+.contact dt { font-size: .85rem; color: var(--mute-ink); }
+.contact dd { margin: 2px 0 0; font-weight: 500; overflow-wrap: anywhere; }
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-size: .9rem; font-weight: 500; }
+input, textarea { font: inherit; font-size: 16px; color: var(--paper); background: var(--ink-2); border: 1px solid var(--line-ink); border-radius: 12px; padding: 14px; min-height: 50px; width: 100%; }
+input:focus, textarea:focus { border-color: var(--teal); outline: none; }
+textarea { min-height: 120px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #7c827f; }
+.note { font-size: .85rem; color: var(--mute-ink); }
+.statut { min-height: 1.4em; color: var(--teal); font-weight: 500; }
+@media (min-width: 760px) { .contact .wrap { grid-template-columns: 1fr 1fr; gap: 64px; } }
+</style>
+<section class="section contact" id="contact" aria-labelledby="t-contact">
+  <div class="wrap">
+    <div>
+      <h2 id="t-contact">Une question sur la collection ?</h2>
+      <p class="lead">Écrivez-nous et décrivez ce que vous cherchez. Cette page est une maquette : le formulaire n'envoie aucun message.</p>
+      <dl>
+        <div><dt>Adresse e-mail (fictive)</dt><dd>contact@dakarstyle.example</dd></div>
+        <div><dt>Ville</dt><dd>Dakar, Sénégal</dd></div>
+      </dl>
+    </div>
+    <form id="contact-form" novalidate>
+      <label for="f-name">Nom<input id="f-name" name="name" type="text" autocomplete="name" placeholder="Votre nom"></label>
+      <label for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message" placeholder="Comment pouvons-nous vous aider ?"></textarea></label>
+      <button class="btn btn-teal" type="submit">Envoyer le message</button>
+      <p class="statut" id="statut" role="status"></p>
+      <p class="note">Maquette de démonstration : aucune donnée n'est enregistrée ni transmise.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+.pied { background: var(--ink); color: var(--mute-ink); border-top: 1px solid var(--line-ink); padding-block: 28px calc(28px + env(safe-area-inset-bottom)); font-size: .88rem; }
+.pied .wrap { display: grid; gap: 10px; }
+.pied .logo { color: var(--paper); }
+</style>
+<footer class="pied">
+  <div class="wrap">
+    <a class="logo" href="#accueil"><i aria-hidden="true"></i>DAKAR STYLE</a>
+    <p>Maquette de démonstration. DAKAR STYLE est une marque fictive : aucun paiement n'est possible et aucune commande réelle ne peut être passée. Visuels produits réalisés en 3D.</p>
+  </div>
+</footer>
+
+<style>
+/* Fiche produit (feuille du bas sur téléphone, fenêtre centrée sur ordinateur) et panier (tiroir) */
+.voile { position: fixed; inset: 0; z-index: 40; background: rgba(12,13,13,.55); opacity: 0; transition: opacity .3s; }
+.voile.ouvert { opacity: 1; }
+.feuille { position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; max-height: 92dvh; overflow-y: auto; background: var(--paper); border-radius: 22px 22px 0 0; transform: translateY(100%); transition: transform .45s var(--ease); padding-bottom: env(safe-area-inset-bottom); }
+.feuille.ouvert { transform: none; }
+.poignee { width: 44px; height: 5px; border-radius: 9px; background: var(--line); margin: 10px auto 0; }
+.fiche { display: grid; gap: 18px; padding: 14px 18px 22px; }
+.galerie { display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.galerie img { scroll-snap-align: start; border-radius: 16px; background: var(--paper-2); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.fiche h3 { font-size: 1.7rem; font-weight: 900; }
+.fiche .prix { font-family: var(--display); font-size: 1.3rem; margin-top: 4px; }
+.fiche .desc { color: var(--mute); margin-top: 8px; }
+.choix { display: grid; gap: 8px; }
+.choix legend { font-size: .9rem; font-weight: 700; padding: 0; margin-bottom: 8px; }
+fieldset { border: 0; margin: 0; padding: 0; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puces label { display: block; }
+.puces input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.puces span { display: inline-grid; place-items: center; min-width: 52px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 500; cursor: pointer; }
+.puces input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.puces input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+.fermer { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--paper-2); font-size: 1.3rem; }
+.tiroir { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--ink); color: var(--paper); transform: translateX(100%); transition: transform .45s var(--ease); display: flex; flex-direction: column; }
+.tiroir.ouvert { transform: none; }
+.tiroir header { display: flex; align-items: center; justify-content: space-between; padding: 18px; border-bottom: 1px solid var(--line-ink); }
+.tiroir h2 { font-size: 1.5rem; font-weight: 900; }
+.tiroir .fermer { position: static; background: var(--ink-2); color: var(--paper); }
+.lignes { flex: 1; overflow-y: auto; padding: 8px 18px; margin: 0; list-style: none; }
+.ligne { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line-ink); }
+.ligne img { width: 72px; height: 90px; object-fit: cover; border-radius: 10px; background: var(--paper-2); }
+.ligne b { display: block; font-weight: 700; }
+.ligne small { color: var(--mute-ink); }
+.qte { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.qte button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-ink); background: none; }
+.ligne .sup { background: none; border: 0; color: var(--mute-ink); text-decoration: underline; font-size: .85rem; min-height: 44px; }
+.vide { color: var(--mute-ink); padding: 32px 0; text-align: center; }
+.total { padding: 18px; border-top: 1px solid var(--line-ink); display: grid; gap: 12px; }
+.total div { display: flex; justify-content: space-between; font-size: 1.05rem; }
+.total b { font-family: var(--display); font-size: 1.3rem; }
+.total .note { text-align: center; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); z-index: 50; background: var(--ink); color: var(--paper); border: 1px solid var(--teal); padding: 12px 18px; border-radius: 999px; font-size: .92rem; opacity: 0; transition: all .35s var(--ease); max-width: calc(100% - 32px); text-align: center; pointer-events: none; }
+.toast.vu { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 880px) {
+  .feuille { left: 50%; right: auto; bottom: auto; top: 50%; width: min(920px, 92vw); border-radius: 22px; transform: translate(-50%, -46%) scale(.98); opacity: 0; transition: transform .4s var(--ease), opacity .3s; }
+  .feuille.ouvert { transform: translate(-50%, -50%); opacity: 1; }
+  .poignee { display: none; }
+  .fiche { grid-template-columns: 1.1fr 1fr; padding: 28px; gap: 28px; align-items: start; }
+  .galerie { grid-auto-columns: 100%; }
+}
+</style>
+<div class="voile" id="voile" hidden></div>
+<section class="feuille" id="fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-titre" hidden>
+  <div class="poignee" aria-hidden="true"></div>
+  <button class="fermer" type="button" data-fermer aria-label="Fermer la fiche">×</button>
+  <div class="fiche" id="fiche-contenu"></div>
+</section>
+<aside class="tiroir" id="panier" role="dialog" aria-modal="true" aria-labelledby="panier-titre" hidden>
+  <header><h2 id="panier-titre">Votre panier</h2><button class="fermer" type="button" data-fermer aria-label="Fermer le panier">×</button></header>
+  <ul class="lignes" id="lignes"></ul>
+  <div class="total">
+    <div><span>Total</span><b id="total">0 FCFA</b></div>
+    <button class="btn btn-teal" type="button" id="commander">Passer commande</button>
+    <p class="note">Maquette : le paiement n'est pas disponible.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  // Catalogue de démonstration (marque fictive, prix d'exemple en FCFA)
+  const produits = [
+    { id: "tee", nom: "T-shirt Essential", type: "Haut", prix: 8000, tailles: ["S", "M", "L", "XL"], couleurs: ["Noir", "Blanc cassé"], images: ["tee-1", "tee-2"], desc: "Coton épais, coupe droite et liseré turquoise au bas du dos." },
+    { id: "chemise", nom: "Chemise Urban", type: "Haut", prix: 15000, tailles: ["S", "M", "L", "XL"], couleurs: ["Blanc cassé", "Noir"], images: ["chemise-1", "chemise-2"], desc: "Chemise à manches courtes, poche poitrine et boutons nacrés." },
+    { id: "cabas", nom: "Sac Daily", type: "Accessoire", prix: 12000, tailles: [], couleurs: ["Noir"], images: ["cabas-1", "cabas-2"], desc: "Un cabas à porter tous les jours, avec une grande poche intérieure et une étiquette turquoise.", nouveau: true },
+    { id: "sneakers", nom: "Sneakers Street", type: "Chaussures", prix: 25000, tailles: ["39", "40", "41", "42", "43", "44"], couleurs: ["Blanc / turquoise"], images: ["sneakers-1", "sneakers-2"], desc: "Une paire blanche, sobre, avec une bande turquoise sur le côté et une semelle noire.", nouveau: true },
+  ];
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fcfa = (n) => n.toLocaleString("fr-FR").replace(/\s/g, "\u202f") + " FCFA";
+  const img = (n) => "assets/produits/" + n + ".jpg";
+
+  // Grille et nouveautés
+  $("#grille").innerHTML = produits.map((p) => `
+    <button class="carte" type="button" data-ouvrir="${p.id}" aria-label="${esc(p.nom)}, ${fcfa(p.prix)}, voir la fiche">
+      <span class="img"><img src="${img(p.images[0])}" alt="" width="800" height="1000" loading="lazy">${p.nouveau ? '<span class="badge">Nouveau</span>' : ""}<span class="plus" aria-hidden="true">+</span></span>
+      <h3>${esc(p.nom)}</h3>
+      <span class="meta"><span>${esc(p.type)}</span><b>${fcfa(p.prix)}</b></span>
+    </button>`).join("");
+  $("#duo").innerHTML = produits.filter((p) => p.nouveau).map((p) => `
+    <article class="vedette">
+      <img src="${img(p.images[0])}" alt="${esc(p.nom)}" width="800" height="1000" loading="lazy">
+      <div class="txt"><h3>${esc(p.nom)}</h3><p>${esc(p.desc)}</p>
+        <div class="bas"><b>${fcfa(p.prix)}</b><button class="btn btn-ink" type="button" data-ouvrir="${p.id}">Choisir</button></div></div>
+    </article>`).join("");
+
+  // Ouverture / fermeture des panneaux
+  const voile = $("#voile");
+  let ouvert = null, retour = null;
+  function ouvrir(el) {
+    if (ouvert) fermer(true);
+    retour = document.activeElement;
+    voile.hidden = false; el.hidden = false;
+    requestAnimationFrame(() => { voile.classList.add("ouvert"); el.classList.add("ouvert"); });
+    ouvert = el;
+    document.body.style.overflow = "hidden";
+    setTimeout(() => el.querySelector("button, input")?.focus(), 60);
+  }
+  function fermer(immediat) {
+    if (!ouvert) return;
+    const el = ouvert; ouvert = null;
+    voile.classList.remove("ouvert"); el.classList.remove("ouvert");
+    document.body.style.overflow = "";
+    const cacher = () => { el.hidden = true; if (!ouvert) voile.hidden = true; };
+    immediat === true ? cacher() : setTimeout(cacher, 420);
+    if (immediat !== true) retour?.focus();
+  }
+  voile.addEventListener("click", fermer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fermer(); });
+  document.querySelectorAll("[data-fermer]").forEach((b) => b.addEventListener("click", fermer));
+
+  // Fiche produit
+  function fiche(id) {
+    const p = produits.find((x) => x.id === id);
+    const puces = (nom, liste) => liste.map((v, i) => `<label><input type="radio" name="${nom}" value="${esc(v)}" ${i === 0 ? "checked" : ""}><span>${esc(v)}</span></label>`).join("");
+    $("#fiche-contenu").innerHTML = `
+      <div class="galerie">${p.images.map((n, i) => `<img src="${img(n)}" alt="${esc(p.nom)}, vue ${i + 1}" width="800" height="1000">`).join("")}</div>
+      <form class="choix" id="choix">
+        <div><h3 id="fiche-titre">${esc(p.nom)}</h3><p class="prix">${fcfa(p.prix)}</p><p class="desc">${esc(p.desc)}</p></div>
+        ${p.tailles.length ? `<fieldset><legend>Taille</legend><div class="puces">${puces("taille", p.tailles)}</div></fieldset>` : ""}
+        <fieldset><legend>Couleur</legend><div class="puces">${puces("couleur", p.couleurs)}</div></fieldset>
+        <button class="btn btn-ink" type="submit">Ajouter au panier · ${fcfa(p.prix)}</button>
+      </form>`;
+    $("#choix").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      ajouter(p, f.get("taille") || "", f.get("couleur") || "");
+      fermer();
+    });
+    ouvrir($("#fiche"));
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-ouvrir]"); if (b) fiche(b.dataset.ouvrir); });
+
+  // Panier de démonstration (gardé dans ce navigateur si possible)
+  let panier = [];
+  try { panier = JSON.parse(localStorage.getItem("dakar_panier") || "[]"); } catch {}
+  const sauver = () => { try { localStorage.setItem("dakar_panier", JSON.stringify(panier)); } catch {} };
+  function ajouter(p, taille, couleur) {
+    const cle = p.id + "|" + taille + "|" + couleur;
+    const l = panier.find((x) => x.cle === cle);
+    l ? l.q++ : panier.push({ cle, id: p.id, taille, couleur, q: 1 });
+    sauver(); rendre();
+    const c = $("#cart-count"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");
+    toast(p.nom + " ajouté au panier.");
+  }
+  function rendre() {
+    const n = panier.reduce((s, l) => s + l.q, 0);
+    $("#cart-count").textContent = n;
+    $("#lignes").innerHTML = panier.length ? panier.map((l, i) => {
+      const p = produits.find((x) => x.id === l.id);
+      return `<li class="ligne"><img src="${img(p.images[0])}" alt="" width="72" height="90">
+        <div><b>${esc(p.nom)}</b><small>${esc([l.taille, l.couleur].filter(Boolean).join(" · "))}</small>
+          <div class="qte"><button type="button" data-q="${i}" data-d="-1" aria-label="Retirer un">−</button><span aria-live="polite">${l.q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Ajouter un">+</button></div></div>
+        <div style="text-align:right"><b>${fcfa(p.prix * l.q)}</b><button class="sup" type="button" data-sup="${i}">Retirer</button></div></li>`;
+    }).join("") : '<li class="vide">Votre panier est vide.</li>';
+    $("#total").textContent = fcfa(panier.reduce((s, l) => s + l.q * produits.find((x) => x.id === l.id).prix, 0));
+  }
+  $("#lignes").addEventListener("click", (e) => {
+    const q = e.target.closest("[data-q]"), s = e.target.closest("[data-sup]");
+    if (q) { const l = panier[+q.dataset.q]; l.q += +q.dataset.d; if (l.q < 1) panier.splice(+q.dataset.q, 1); }
+    else if (s) panier.splice(+s.dataset.sup, 1);
+    else return;
+    sauver(); rendre();
+  });
+  $("#cart-btn").addEventListener("click", () => ouvrir($("#panier")));
+  $("#commander").addEventListener("click", () => toast(panier.length ? "Maquette : la commande et le paiement ne sont pas disponibles." : "Ajoutez d'abord une pièce."));
+  rendre();
+
+  let minuteur;
+  function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("vu"); clearTimeout(minuteur); minuteur = setTimeout(() => t.classList.remove("vu"), 2600); }
+
+  // Menu mobile
+  const mb = $("#menu-btn"), mn = $("#mnav");
+  mb.addEventListener("click", () => { const o = mn.classList.toggle("open"); mb.setAttribute("aria-expanded", o); mb.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); });
+  mn.addEventListener("click", (e) => { if (e.target.tagName === "A") { mn.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); } });
+
+  // Formulaire de contact (maquette)
+  $("#contact-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const st = $("#statut"), nom = $("#f-name").value.trim();
+    if (!nom || !$("#f-email").value.trim() || !$("#f-msg").value.trim()) { st.style.color = "#f4f2ec"; st.textContent = "Merci de remplir les trois champs."; return; }
+    st.style.color = ""; st.textContent = "Merci " + nom + " ! Maquette : votre message n'a pas été envoyé.";
+    e.target.reset();
+  });
+}
+</script>
+<script type="importmap">{"imports":{"three":"./assets/js/vendor/three.module.min.js","three/addons/":"./assets/js/vendor/addons/"}}</script>
+<script type="module" src="assets/js/vitrine3d.js"></script>
+</body>
+</html>

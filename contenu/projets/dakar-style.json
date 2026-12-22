@@ -5,20 +5,23 @@
   "enCours": false,
   "contexte": "Mode urbaine, Dakar",
   "annee": "2026",
-  "resume": "Boutique de vêtements pensée d'abord pour le téléphone, avec une identité visuelle noir, blanc cassé et turquoise.",
+  "resume": "Boutique mobile d'abord, en noir, blanc cassé et turquoise, avec une chemise 3D qui se balance devant un soleil turquoise, une fiche produit et un vrai panier.",
   "details": [
-    "Identité visuelle et illustrations des produits dessinées en SVG.",
-    "Catalogue, nouveautés, panier et formulaire de contact.",
+    "Chemise 3D sur cintre qui suit le doigt ou la souris (three.js).",
+    "Visuels 3D des produits dans la palette de la marque.",
+    "Fiche produit en feuille du bas sur téléphone : galerie, taille, couleur.",
+    "Panier en tiroir : quantités, suppression, total, gardé dans le navigateur.",
     "Mise en page conçue pour le téléphone, puis adaptée à l'ordinateur."
   ],
   "techno": [
     "HTML",
     "CSS",
     "JavaScript",
-    "SVG"
+    "three.js"
   ],
-  "image": "/images/projets/dakar-style/image.webp",
+  "image": "/images/projets/dakar-style/accueil-3d.webp",
   "etude": {
     "discriminant": false
-  }
+  },
+  "lien": "https://moussa-kasse.vercel.app/demos/dakar-style/index.html"
 }

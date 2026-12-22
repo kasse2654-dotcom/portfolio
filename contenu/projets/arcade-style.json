@@ -5,21 +5,24 @@
   "enCours": false,
   "contexte": "Boutique streetwear, Sénégal",
   "annee": "2026",
-  "resume": "Boutique en ligne complète pour une marque de streetwear : catalogue, recherche et filtres, favoris, panier et commande par WhatsApp.",
+  "resume": "Boutique streetwear complète, avec une sneaker 3D interactive et une section qui la décompose au défilement : catalogue, filtres, favoris, panier et commande par WhatsApp.",
   "details": [
+    "Sneaker 3D interactive sur l'accueil, que l'on fait tourner au doigt (three.js).",
+    "Section « Anatomie » : la chaussure pivote puis se décompose au défilement.",
+    "Visuels 3D des 14 produits, modélisés et rendus avec le même éclairage studio.",
     "Neuf pages : accueil, boutique, nouveautés, promotions, fiche produit, favoris, panier, contact.",
-    "Recherche et filtres par catégorie, prix, taille et couleur.",
-    "Panier avec choix de la livraison et envoi de la commande par WhatsApp.",
-    "Interface de gestion du catalogue : ajout, modification, stock et photos.",
-    "Emplacements prévus pour le paiement Wave et Orange Money."
+    "Recherche et filtres, panier avec livraison et envoi de la commande par WhatsApp.",
+    "Interface de démonstration pour gérer le catalogue (stockée dans le navigateur)."
   ],
   "techno": [
     "HTML",
     "CSS",
-    "JavaScript"
+    "JavaScript",
+    "three.js"
   ],
-  "image": "/images/projets/arcade-style/image.webp",
+  "image": "/images/projets/arcade-style/accueil-3d.webp",
   "etude": {
     "discriminant": false
-  }
+  },
+  "lien": "https://moussa-kasse.vercel.app/demos/arcade-style/index.html"
 }

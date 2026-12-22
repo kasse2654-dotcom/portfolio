@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration (démonstration) — ARCADE STYLE</title>
+  <meta name="description" content="Interface locale de démonstration pour gérer le catalogue ARCADE STYLE : ajout, modification, suppression de produits et photos.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="topbar" id="site-topbar"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher les produits et le panier.</p></noscript>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow">Démonstration</p>
+        <h1>Gestion du catalogue</h1>
+      </div>
+
+      <div class="admin-banner" role="note">
+        <strong>Interface de démonstration locale — pas un espace administrateur sécurisé.</strong>
+        Aucun mot de passe, aucune authentification. Les modifications sont enregistrées <em>uniquement dans ce navigateur</em> (localStorage) : les autres visiteurs ne les voient pas.
+        Pour publier un catalogue pour tous, il faut un backend avec base de données, authentification et stockage d'images (voir README).
+        Ne saisissez ici aucune donnée sensible.
+      </div>
+
+      <div class="admin-grid">
+        <section class="panel" aria-labelledby="form-title">
+          <h2 id="form-title">Ajouter un produit</h2>
+          <form id="product-form" novalidate>
+            <div class="field">
+              <label for="p-name">Nom *</label>
+              <input type="text" id="p-name" name="name" required>
+              <span class="field-error" id="err-name" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="p-ref">Référence</label>
+              <input type="text" id="p-ref" name="ref" placeholder="AS-VET-099 (générée si vide)">
+            </div>
+            <div class="field">
+              <label for="p-category">Catégorie *</label>
+              <select id="p-category" name="category"></select>
+            </div>
+            <div class="field field--row">
+              <div>
+                <label for="p-price">Prix (FCFA) *</label>
+                <input type="number" id="p-price" name="price" min="0" step="500" inputmode="numeric" required>
+                <span class="field-error" id="err-price" role="alert"></span>
+              </div>
+              <div>
+                <label for="p-sale">Prix promo (FCFA)</label>
+                <input type="number" id="p-sale" name="salePrice" min="0" step="500" inputmode="numeric">
+                <span class="field-error" id="err-salePrice" role="alert"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-desc">Description *</label>
+              <textarea id="p-desc" name="description" rows="4" required></textarea>
+              <span class="field-error" id="err-description" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="p-sizes">Tailles (séparées par des virgules)</label>
+              <input type="text" id="p-sizes" name="sizes" placeholder="S, M, L, XL">
+            </div>
+            <div class="field">
+              <label for="p-colors">Couleurs (séparées par des virgules)</label>
+              <input type="text" id="p-colors" name="colors" placeholder="Noir, Blanc cassé">
+            </div>
+            <div class="field">
+              <label for="p-stock">Stock *</label>
+              <input type="number" id="p-stock" name="stock" min="0" step="1" inputmode="numeric" value="10" required>
+              <span class="field-error" id="err-stock" role="alert"></span>
+            </div>
+            <label class="check"><input type="checkbox" name="available" checked> <span>Disponible à la vente (décoché = épuisé)</span></label>
+            <label class="check"><input type="checkbox" name="isNew" checked> <span>Afficher dans les nouveautés</span></label>
+            <label class="check"><input type="checkbox" name="featured"> <span>Mettre dans « Les pièces du moment »</span></label>
+
+            <div class="field mt-2">
+              <label for="images-file">Photos depuis votre appareil</label>
+              <input type="file" id="images-file" accept="image/*" multiple>
+              <p class="muted small">Les photos sont réduites (900 px) et gardées dans ce navigateur. Limite d'environ 5 Mo au total : privilégiez les chemins d'images ci-dessous pour un vrai site.</p>
+            </div>
+            <div class="field">
+              <label for="image-path">Ou chemin / URL d'une image</label>
+              <div class="inline-add">
+                <input type="text" id="image-path" placeholder="assets/images/products/mon-produit-1.jpg">
+                <button type="button" class="btn btn--small btn--ghost" id="add-path">Ajouter</button>
+              </div>
+            </div>
+            <ul class="preview" id="image-preview" aria-label="Aperçu des photos"></ul>
+
+            <div class="admin-tools mt-3">
+              <button type="submit" class="btn">Enregistrer</button>
+              <button type="button" class="btn btn--ghost" id="cancel-edit" hidden>Annuler la modification</button>
+            </div>
+            <div id="admin-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="list-title">
+          <h2 id="list-title">Produits enregistrés <span class="muted small" id="admin-count"></span></h2>
+          <div class="admin-tools">
+            <button type="button" class="btn btn--small btn--ghost" id="export-json">Exporter (JSON)</button>
+            <label class="btn btn--small btn--ghost" for="import-json">Importer (JSON)</label>
+            <input type="file" id="import-json" accept="application/json,.json" class="sr-only">
+            <button type="button" class="btn btn--small btn--danger" id="reset-catalogue">Restaurer la démo</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Photo</th><th>Produit</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
+              <tbody id="admin-list"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

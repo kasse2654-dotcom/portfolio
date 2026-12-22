@@ -1,0 +1,100 @@
+/* ==========================================================================
+   ARCADE STYLE — responsive.css
+   Adaptation tablette (≤ 1100px), mobile (≤ 860px) et petit mobile (≤ 520px).
+   ========================================================================== */
+
+/* ----- Tablette large ----- */
+@media (max-width: 1100px) {
+  .grid-products { grid-template-columns: repeat(3, 1fr); }
+  .shop .grid-products { grid-template-columns: repeat(2, 1fr); }
+  .admin-grid { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ----- Mobile & petite tablette : menu burger ----- */
+@media (max-width: 860px) {
+  .menu-toggle { display: inline-flex; }
+  .header__inner { height: 64px; }
+  /* backdrop-filter créerait un bloc conteneur pour le menu « fixed » : on le retire sur mobile */
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--black); }
+
+  /* Menu plein écran animé */
+  .nav {
+    position: fixed; inset: 0; top: 0; z-index: -1; background: var(--black);
+    padding: 120px 24px 40px; display: flex; align-items: flex-start;
+    opacity: 0; visibility: hidden; transform: translateY(-12px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0s linear 0.35s;
+    overflow-y: auto;
+  }
+  .nav.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav ul { flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; }
+  .nav li { width: 100%; border-bottom: 1px solid var(--line); }
+  .nav a { display: block; font-family: var(--font-display); font-size: 2.4rem; letter-spacing: 0.02em; padding: 14px 0; font-weight: 400; }
+  .nav a::after { display: none; }
+  .nav a.is-active { color: var(--lime); }
+  .nav__admin { display: block; }
+  .nav__admin a { font-family: var(--font-body); font-size: 0.85rem; color: var(--muted); letter-spacing: 0.14em; }
+  .nav li { opacity: 0; transform: translateX(-16px); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+  .nav.is-open li { opacity: 1; transform: none; }
+  .nav.is-open li:nth-child(2) { transition-delay: 0.05s; }
+  .nav.is-open li:nth-child(3) { transition-delay: 0.1s; }
+  .nav.is-open li:nth-child(4) { transition-delay: 0.15s; }
+  .nav.is-open li:nth-child(5) { transition-delay: 0.2s; }
+  .menu-toggle, .logo, .header__actions { position: relative; z-index: 2; }
+  .hide-sm { display: none; }
+
+  .hero__inner { grid-template-columns: 1fr; min-height: 0; padding-top: 24px; }
+  .hero__objet { order: -1; width: min(100%, 520px); margin: 0 auto -8%; }
+  .anatomie { height: 260vh; }
+  .anatomie__grille { grid-template-columns: 1fr; gap: 0; }
+  .anatomie__objet { order: -1; width: min(78vw, 420px); margin: 0 auto -4%; }
+  .anatomie__colle { align-items: flex-start; padding-top: 72px; }
+  .anatomie h2 { margin-bottom: 12px; }
+  .anatomie__etapes { margin-bottom: 16px; }
+  .newsletter__inner { grid-template-columns: 1fr; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .editorial, .contact-grid { grid-template-columns: 1fr; }
+  .benefits { grid-template-columns: 1fr; }
+
+  /* Boutique : filtres repliables */
+  .shop { grid-template-columns: 1fr; padding-top: 24px; }
+  .filters-wrap { position: static; }
+  .filters-toggle { display: inline-flex; width: 100%; margin-bottom: 16px; }
+  #filters { display: none; margin-bottom: 24px; padding: 20px; background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
+  #filters.is-open { display: block; }
+
+  .pd { grid-template-columns: 1fr; }
+  .pd__gallery, .summary { position: static; }
+  .cart { grid-template-columns: 1fr; }
+}
+
+/* ----- Petit mobile ----- */
+@media (max-width: 520px) {
+  body { font-size: 15px; }
+  .grid-products, .shop .grid-products { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card__title { font-size: 1rem; }
+  .card .btn { padding: 10px 8px; font-size: 0.66rem; letter-spacing: 0.08em; }
+  .fav-btn { width: 36px; height: 36px; }
+  .fav-btn svg { width: 18px; height: 18px; }
+  .hero__cta .btn { flex: 1 1 100%; }
+  .newsletter form, .search-panel__form { flex-direction: column; }
+  .footer__grid { grid-template-columns: 1fr; gap: 28px; }
+  .cat-tile__nom { font-size: 1.2rem; }
+  .section__head { align-items: flex-start; }
+
+  /* Lignes du panier compactes */
+  .cart-line { grid-template-columns: 72px 1fr; }
+  .cart-line__img { width: 72px; grid-row: span 3; }
+  .cart-line .qty { grid-column: 2; justify-self: start; }
+  .cart-line__total { grid-column: 2; text-align: left; }
+  .cart-line .link-btn { grid-column: 2; justify-self: start; }
+  .field--row { grid-template-columns: 1fr; }
+
+  /* Tableau admin en cartes */
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; padding: 8px; }
+  .table td { border: 0; padding: 6px 8px; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  .table td::before { content: attr(data-label); color: var(--muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; }
+  .actions { white-space: normal; flex-wrap: wrap; }
+}

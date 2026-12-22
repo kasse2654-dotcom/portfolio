@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARCADE STYLE — Streetwear premium, vêtements, sneakers et accessoires</title>
+  <meta name="claude:search" content="Démo de boutique en ligne streetwear ARCADE STYLE, en noir et vert lime. On parcourt le catalogue, on fait tourner une sneaker en 3D et on envoie son panier sur WhatsApp. Ressemble à une boutique de sneakers premium.">
+  <meta name="description" content="ARCADE STYLE : boutique de mode urbaine premium. Vêtements, sneakers, sacs et accessoires. Livraison disponible au Sénégal. Commande simple via WhatsApp.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preload" href="assets/images/banners/runner-3d.jpg" as="image">
+</head>
+<body data-page="home" data-catalogue="home">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="topbar" id="site-topbar"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher les produits et le panier.</p></noscript>
+
+  <main id="contenu">
+    <!-- ACCUEIL : texte + sneaker 3D -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__texte">
+          <h1 id="hero-title">Ton style.<br><em>Tes règles.</em></h1>
+          <p class="hero__sub">Streetwear, sneakers et accessoires choisis pour se porter tous les jours, à Dakar comme ailleurs.</p>
+          <div class="hero__cta">
+            <a class="btn" href="boutique.html">Explorer la collection</a>
+            <a class="btn btn--ghost" href="produit.html?id=p06">Arcade Runner · 65 000 FCFA</a>
+          </div>
+        </div>
+        <figure class="hero__objet" data-scene3d="hero">
+          <img class="scene3d__repli" src="assets/images/banners/runner-3d.jpg" alt="Sneakers Arcade Runner noires à bande lime" width="1000" height="1000" fetchpriority="high">
+          <figcaption class="hero__legende"><span>Arcade Runner</span><span class="hero__glisser">Fais-la tourner</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CATÉGORIES -->
+    <section class="section" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 id="cat-title">Choisis ton terrain</h2>
+          <a class="link-arrow" href="boutique.html">Toute la boutique</a>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-tile reveal" href="boutique.html?cat=vetements"><img src="assets/images/products/hoodie-midnight-1.jpg" alt="" width="800" height="1000" loading="lazy"><span class="cat-tile__nom">Vêtements</span></a>
+          <a class="cat-tile reveal" href="boutique.html?cat=sneakers"><img src="assets/images/products/street-high-1.jpg" alt="" width="800" height="1000" loading="lazy"><span class="cat-tile__nom">Sneakers</span></a>
+          <a class="cat-tile reveal" href="boutique.html?cat=sacs"><img src="assets/images/products/urban-pack-1.jpg" alt="" width="800" height="1000" loading="lazy"><span class="cat-tile__nom">Sacs</span></a>
+          <a class="cat-tile reveal" href="boutique.html?cat=accessoires"><img src="assets/images/products/bonnet-rib-1.jpg" alt="" width="800" height="1000" loading="lazy"><span class="cat-tile__nom">Accessoires</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIÈCES DU MOMENT -->
+    <section class="section section--alt" aria-labelledby="moment-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 id="moment-title">Les pièces du moment</h2>
+          <a class="link-arrow" href="boutique.html">Voir tout</a>
+        </div>
+        <div class="grid-products" id="home-featured"></div>
+      </div>
+    </section>
+
+    <!-- ANATOMIE : la chaussure se décompose au défilement -->
+    <section class="anatomie" data-anatomie aria-labelledby="ana-title">
+      <div class="anatomie__colle">
+        <div class="container anatomie__grille">
+          <div class="anatomie__texte">
+            <h2 id="ana-title">Anatomie d'une<br><em>Arcade Runner</em></h2>
+            <ol class="anatomie__etapes">
+              <li data-etape><span>01</span><div><h3>La tige</h3><p>Une tige noire mate, coupée basse, avec un col rembourré.</p></div></li>
+              <li data-etape><span>02</span><div><h3>Les lacets plats</h3><p>Cinq passages pour un maintien réglable au millimètre.</p></div></li>
+              <li data-etape><span>03</span><div><h3>La bande lime</h3><p>La signature de la marque, sur les deux côtés et au talon.</p></div></li>
+              <li data-etape><span>04</span><div><h3>La semelle épaisse</h3><p>Un amorti blanc et une semelle extérieure en gomme.</p></div></li>
+            </ol>
+            <a class="btn" href="produit.html?id=p06">Voir l'Arcade Runner</a>
+          </div>
+          <figure class="anatomie__objet" data-scene3d="anatomie">
+            <img class="scene3d__repli" src="assets/images/products/runner-1.jpg" alt="Sneakers Arcade Runner vues de profil" width="800" height="1000" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉDITORIAL -->
+    <section class="section" aria-labelledby="edito-title">
+      <div class="container editorial">
+        <figure class="editorial__img reveal">
+          <img src="assets/images/banners/editorial.jpg" alt="Tenue complète : hoodie noir, cargo anthracite, Arcade Runner et casquette" width="960" height="1200" loading="lazy">
+        </figure>
+        <div class="reveal">
+          <h2 id="edito-title">La rue est<br>notre atelier</h2>
+          <p>ARCADE STYLE réunit des coupes franches, des matières solides et des détails qui comptent. Chaque pièce est choisie pour se porter tous les jours, de Dakar à n'importe quelle ville.</p>
+          <p>Pas de bruit inutile : des basiques affirmés, des silhouettes amples, et un accent de couleur qui signe la tenue.</p>
+          <a class="btn btn--light" href="boutique.html">Composer ma tenue</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOUVEAUTÉS -->
+    <section class="section section--alt" aria-labelledby="new-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 id="new-title">Nouveautés</h2>
+          <a class="link-arrow" href="nouveautes.html">Toutes les nouveautés</a>
+        </div>
+        <div class="chip-row mb-2" id="home-chips" role="group" aria-label="Filtrer les nouveautés par catégorie"></div>
+        <div class="grid-products" id="home-new" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ENGAGEMENTS -->
+    <section class="section section--serre" aria-labelledby="benef-title">
+      <div class="container">
+        <h2 id="benef-title" class="sr-only">Nos engagements</h2>
+        <ul class="benefits reveal">
+          <li class="benefit"><h3>Commande en un message</h3><p>Ton panier part sur WhatsApp, avec tailles et quantités.</p></li>
+          <li class="benefit"><h3>Conseil taille et couleur</h3><p>Une question avant de commander ? On te répond.</p></li>
+          <li class="benefit"><h3>Livraison au Sénégal</h3><p>Livraison ou retrait, selon les conditions affichées au panier.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section newsletter" aria-labelledby="nl-title">
+      <div class="container newsletter__inner">
+        <div>
+          <h2 id="nl-title">Reste dans le coup</h2>
+          <p>Les prochaines collections, en avant-première.</p>
+        </div>
+        <div>
+          <form data-newsletter novalidate>
+            <label class="sr-only" for="nl-email">Adresse e-mail</label>
+            <input type="email" id="nl-email" name="email" placeholder="ton@email.com" autocomplete="email" required>
+            <button type="submit" class="btn">S'inscrire</button>
+          </form>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalogue.js"></script>
+  <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
+  <script type="module" src="js/scene3d.js"></script>
+</body>
+</html>

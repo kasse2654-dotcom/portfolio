@@ -152,7 +152,14 @@ export default async function Accueil() {
                 <Link href={`/projets/${p.slug}`} className="text-lg font-semibold tracking-[-0.02em] transition-colors hover:text-accent-clair">
                   {p.titre}
                 </Link>
-                <span className={puce}>{p.statut}</span>
+                <div className="flex items-center gap-2">
+                  <span className={puce}>{p.statut}</span>
+                  {p.lien && (
+                    <a href={p.lien} target="_blank" rel="noopener noreferrer" className={`${boutonSecondaire} py-1.5`}>
+                      Démo <Fleche />
+                    </a>
+                  )}
+                </div>
               </div>
             </Reveal>
           ))}

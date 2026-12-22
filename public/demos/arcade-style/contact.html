@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact, livraison, retours et FAQ — ARCADE STYLE</title>
+  <meta name="description" content="Contactez ARCADE STYLE : formulaire, WhatsApp, informations de livraison au Sénégal, retours, confidentialité et questions fréquentes.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="topbar" id="site-topbar"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher les produits et le panier.</p></noscript>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-head">
+        <h1>Contact</h1>
+        <p>Une question sur un produit, une taille ou une commande ? Écris-nous.</p>
+      </div>
+
+      <div class="contact-grid">
+        <section aria-labelledby="form-title">
+          <h2 id="form-title" class="sr-only">Formulaire de contact</h2>
+          <form id="contact-form" data-contact novalidate>
+            <div class="field">
+              <label for="c-name">Nom *</label>
+              <input type="text" id="c-name" name="name" autocomplete="name" required>
+              <span class="field-error" id="c-name-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="c-email">E-mail *</label>
+              <input type="email" id="c-email" name="email" autocomplete="email" required>
+              <span class="field-error" id="c-email-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="c-message">Message *</label>
+              <textarea id="c-message" name="message" rows="6" required></textarea>
+              <span class="field-error" id="c-message-error" role="alert"></span>
+            </div>
+            <button type="submit" class="btn">Envoyer par e-mail</button>
+            <p class="muted small mt-1">Ce formulaire ouvre votre application e-mail avec le message pré-rempli. Aucune donnée n'est stockée sur ce site.</p>
+            <div id="contact-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </section>
+
+        <aside class="contact-card" aria-labelledby="coord-title">
+          <h2 id="coord-title">Coordonnées</h2>
+          <ul>
+            <li><strong>WhatsApp</strong><br><a id="contact-whatsapp" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+            <li><strong>E-mail</strong><br><span data-contact-email></span></li>
+            <li><strong>Téléphone</strong><br><span data-contact-phone></span></li>
+            <li><strong>Adresse</strong><br><span data-contact-address></span></li>
+            <li><strong>Horaires</strong><br><span data-contact-hours></span></li>
+          </ul>
+          <p class="muted small">Ces informations se modifient dans <code>js/products.js</code> (section <code>contact</code>).</p>
+        </aside>
+      </div>
+
+      <section class="info-block" id="livraison" aria-labelledby="livraison-title">
+        <h2 id="livraison-title">Livraison</h2>
+        <p>ARCADE STYLE propose la livraison au Sénégal. Les modes et frais disponibles sont affichés dans le panier au moment de la commande ; certains frais sont à confirmer avec la boutique.</p>
+        <p><span class="todo">À compléter par le vendeur</span> Délais de livraison, zones desservies, frais exacts et partenaires de livraison.</p>
+      </section>
+
+      <section class="info-block" id="retours" aria-labelledby="retours-title">
+        <h2 id="retours-title">Retours et échanges</h2>
+        <p>Les conditions de retour et d'échange sont définies par la boutique et communiquées lors de la confirmation de commande.</p>
+        <p><span class="todo">À compléter par le vendeur</span> Délai de retour, état des articles acceptés, frais éventuels, procédure d'échange.</p>
+      </section>
+
+      <section class="info-block" id="confidentialite" aria-labelledby="conf-title">
+        <h2 id="conf-title">Confidentialité</h2>
+        <p>Ce site de démonstration ne transmet aucune donnée à un serveur. Le panier et les favoris sont enregistrés dans votre navigateur (stockage local) uniquement. Les informations saisies pour commander sont envoyées par vous-même via WhatsApp.</p>
+        <p><span class="todo">À compléter par le vendeur</span> Politique de confidentialité complète (données collectées, finalité, durée de conservation, contact) avant toute mise en production.</p>
+      </section>
+
+      <section class="info-block faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions fréquentes</h2>
+        <details><summary>Comment passer commande ?</summary><p>Ajoutez des produits au panier, renseignez vos informations puis envoyez votre commande via WhatsApp. La boutique confirme ensuite la disponibilité, le total et la livraison.</p></details>
+        <details><summary>Puis-je payer en ligne ?</summary><p>Pas pour le moment : aucun paiement n'est effectué sur ce site. Les paiements Wave et Orange Money pourront être ajoutés ultérieurement.</p></details>
+        <details><summary>Comment choisir ma taille ?</summary><p>Chaque fiche produit indique les tailles disponibles. En cas de doute, écrivez-nous avec le nom du produit et vos mensurations.</p></details>
+        <details><summary>Mes favoris sont-ils conservés ?</summary><p>Oui, sur cet appareil et ce navigateur. Ils ne sont pas synchronisés entre plusieurs appareils.</p></details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

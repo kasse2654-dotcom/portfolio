@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produit — ARCADE STYLE</title>
+  <meta name="description" content="Fiche produit ARCADE STYLE : photos, description, tailles, couleurs, prix en FCFA et informations de livraison.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="topbar" id="site-topbar"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher les produits et le panier.</p></noscript>
+
+  <main id="contenu">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / <a href="boutique.html">Boutique</a></nav>
+
+      <article class="pd" id="product-root" aria-live="polite"></article>
+
+      <div class="empty-state" id="product-missing" hidden>
+        <h1>Produit introuvable</h1>
+        <p>Ce produit n'existe pas ou n'est plus disponible.</p>
+        <a class="btn" href="boutique.html">Retour à la boutique</a>
+      </div>
+
+      <section class="section" id="related-section" aria-labelledby="rel-title">
+        <div class="section__head"><h2 id="rel-title">Tu pourrais aimer</h2><a class="link-arrow" href="boutique.html">Voir tout</a></div>
+        <div class="grid-products" id="related-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie" hidden>
+    <button type="button" class="icon-btn lightbox__close" id="lightbox-close" aria-label="Fermer l'image agrandie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>

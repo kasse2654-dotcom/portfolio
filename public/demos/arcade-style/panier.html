@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon panier — ARCADE STYLE</title>
+  <meta name="description" content="Votre panier ARCADE STYLE : vérifiez vos articles, choisissez la livraison et envoyez votre commande via WhatsApp.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="topbar" id="site-topbar"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher les produits et le panier.</p></noscript>
+
+  <main id="contenu">
+    <div class="container" id="cart-root">
+      <div class="page-head">
+        <h1>Mon panier</h1>
+      </div>
+
+      <div class="empty-state mt-3" id="cart-empty" hidden>
+        <h2>Ton panier est vide</h2>
+        <p>Ajoute des pièces depuis la boutique ou retrouve tes coups de cœur dans tes favoris.</p>
+        <a class="btn" href="boutique.html">Explorer la boutique</a>
+      </div>
+
+      <div class="cart" id="cart-content" hidden>
+        <section aria-label="Articles du panier">
+          <ul class="cart-lines" id="cart-lines"></ul>
+          <p class="cart-tools"><button type="button" class="link-btn" id="clear-cart">Vider le panier</button> · <a class="link-btn" href="boutique.html">Continuer mes achats</a></p>
+        </section>
+
+        <aside class="summary" aria-label="Récapitulatif et commande">
+          <h2>Commande</h2>
+          <div class="summary__row"><span>Sous-total</span><span id="sum-sub">0 FCFA</span></div>
+          <div class="summary__row"><span>Livraison</span><span id="sum-delivery">—</span></div>
+          <div class="summary__row summary__row--total"><span>Total à payer</span><span id="sum-total">0 FCFA</span></div>
+
+          <p class="notice notice--warn small" id="config-warning" hidden>Configuration : le numéro WhatsApp de la boutique n'est pas encore renseigné (<code>whatsappNumber</code> dans <code>js/products.js</code>).</p>
+
+          <form id="order-form" novalidate>
+            <div class="field">
+              <label for="name">Nom complet *</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <span class="field-error" id="name-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="phone">Téléphone *</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+221 77 000 00 00" required aria-describedby="phone-error">
+              <span class="field-error" id="phone-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="delivery">Méthode de livraison *</label>
+              <select id="delivery" name="delivery" required aria-describedby="delivery-error"></select>
+              <span class="field-error" id="delivery-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="address" id="address-label">Adresse de livraison *</label>
+              <textarea id="address" name="address" rows="3" autocomplete="street-address" aria-describedby="address-error"></textarea>
+              <span class="field-error" id="address-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="notes">Remarques (facultatif)</label>
+              <textarea id="notes" name="notes" rows="2"></textarea>
+            </div>
+            <fieldset class="field">
+              <legend>Mode de commande</legend>
+              <div id="payment-methods"></div>
+            </fieldset>
+            <button type="submit" class="btn btn--block">Envoyer ma commande</button>
+            <p class="muted small mt-1">Aucun paiement n'est effectué sur ce site. La commande est confirmée par la boutique après réception de votre message.</p>
+            <div id="order-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

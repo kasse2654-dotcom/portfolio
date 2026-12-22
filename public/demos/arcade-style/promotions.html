@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promotions — Articles en promotion | ARCADE STYLE</title>
+  <meta name="description" content="Les articles ARCADE STYLE actuellement en promotion : vêtements, sneakers, sacs et accessoires streetwear à prix réduit.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="sale" data-catalogue="sale">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="topbar" id="site-topbar"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher les produits et le panier.</p></noscript>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-head">
+        <h1>Promotions</h1>
+        <p>Les articles actuellement proposés à prix promotionnel. Un produit apparaît ici dès qu'un prix promo est renseigné dans le catalogue.</p>
+      </div>
+      <div class="shop">
+        <aside class="filters-wrap" aria-label="Recherche et filtres">
+          <button type="button" class="btn btn--ghost filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filtres et tri</button>
+          <div id="filters"></div>
+        </aside>
+        <section aria-label="Liste des articles en promotion">
+          <div class="shop__bar"><span id="result-count" role="status" aria-live="polite"></span><a class="link-arrow" href="boutique.html">Toute la boutique</a></div>
+          <div class="grid-products" id="product-grid"></div>
+          <div class="empty-state" id="no-results" hidden>
+            <h2>Aucune promotion</h2>
+            <p>Aucun article en promotion ne correspond à vos critères pour le moment.</p>
+            <button type="button" class="btn" id="no-results-reset">Réinitialiser les filtres</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalogue.js"></script>
+</body>
+</html>
