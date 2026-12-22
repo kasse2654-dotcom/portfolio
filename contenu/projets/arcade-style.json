@@ -1,18 +1,18 @@
 {
   "titre": "ARCADE STYLE",
   "ordre": 30,
-  "statut": "Concept · boutique en ligne",
+  "statut": "Concept · démonstration de boutique en ligne",
   "enCours": false,
   "contexte": "Boutique streetwear, Sénégal",
   "annee": "2026",
-  "resume": "Boutique streetwear complète, avec une sneaker 3D interactive et une section qui la décompose au défilement : catalogue, filtres, favoris, panier et commande par WhatsApp.",
+  "resume": "Démonstration de boutique streetwear, avec une basket 3D réaliste que l'on fait tourner et changer de coloris : catalogue, filtres, favoris, panier et commande par WhatsApp. Marque fictive.",
   "details": [
-    "Sneaker 3D interactive sur l'accueil, que l'on fait tourner au doigt (three.js).",
-    "Section « Anatomie » : la chaussure pivote puis se décompose au défilement.",
-    "Visuels 3D des 14 produits, modélisés et rendus avec le même éclairage studio.",
+    "Basket 3D photoréaliste sur l'accueil : on la fait tourner au doigt et on change son coloris (three.js, modèle Shopify sous licence CC BY 4.0).",
+    "Section « Anatomie » : au défilement, la caméra fait le tour de la chaussure et s'approche de chaque partie.",
+    "Vraies photos de vêtements et d'accessoires pour les 14 produits (banque d'images Pexels).",
     "Neuf pages : accueil, boutique, nouveautés, promotions, fiche produit, favoris, panier, contact.",
     "Recherche et filtres, panier avec livraison et envoi de la commande par WhatsApp.",
-    "Interface de démonstration pour gérer le catalogue (stockée dans le navigateur)."
+    "Interface de démonstration pour gérer le catalogue (stockée dans le navigateur, pas un vrai espace administrateur)."
   ],
   "techno": [
     "HTML",
@@ -20,7 +20,7 @@
     "JavaScript",
     "three.js"
   ],
-  "image": "/images/projets/arcade-style/accueil-3d.webp",
+  "image": "/images/projets/arcade-style/accueil-3d-v2.webp",
   "etude": {
     "discriminant": false
   },
