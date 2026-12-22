@@ -5,7 +5,7 @@ import { Galerie } from "@/components/Galerie";
 import { Reveal } from "@/components/Reveal";
 import { VitrineVideo } from "@/components/VitrineVideo";
 import { Fleche } from "@/components/Fleche";
-import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, filmPremium } from "@/content/site";
+import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, lireServices, filmPremium } from "@/content/site";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
 const conteneur = "mx-auto max-w-[1280px] px-5 md:px-8";
@@ -25,7 +25,7 @@ function EnTete({ titre, note }: { titre: ReactNode; note: string }) {
 }
 
 export default async function Accueil() {
-  const [identite, aPropos, competences, creations, marketing, { etapes: parcours, certification }, projets] = await Promise.all([
+  const [identite, aPropos, competences, creations, marketing, { etapes: parcours, certification }, projets, services] = await Promise.all([
     lireIdentite(),
     lireAPropos(),
     lireCompetences(),
@@ -33,7 +33,9 @@ export default async function Accueil() {
     lireMarketing(),
     lireParcours(),
     lireProjets(),
+    lireServices(),
   ]);
+  const devis = `${identite.whatsapp.lien}?text=${encodeURIComponent("Bonjour Moussa, j'aimerais un devis pour ")}`;
   const outils = ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Photoshop", "Illustrator", "Figma", "Marketing digital", "Montage vidéo"];
   const enLigne = projets.filter((p) => !p.statut.startsWith("Concept"));
   const concepts = projets.filter((p) => p.statut.startsWith("Concept"));
@@ -287,6 +289,42 @@ export default async function Accueil() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ================= SERVICES ================= */}
+      <section id="services" className="border-t border-ligne py-24 md:py-32">
+        <div className={conteneur}>
+          <EnTete titre="Services" note="Sur devis" />
+          <Reveal>
+            <p className="-mt-6 mb-10 max-w-[60ch] text-[17px] text-gris md:-mt-10">{services.intro}</p>
+          </Reveal>
+          <ul className="grid gap-px overflow-hidden rounded-xl border border-ligne-forte bg-ligne sm:grid-cols-2 lg:grid-cols-3">
+            {services.elements.map((s, i) => {
+              const externe = s.lien.startsWith("http");
+              return (
+                <Reveal as="li" key={s.titre} delai={i * 50} className="flex flex-col bg-fond-2 p-5 md:p-6">
+                  <p className="text-lg font-semibold tracking-[-0.02em]">{s.titre}</p>
+                  <p className="mt-2 flex-1 text-sm text-gris">{s.texte}</p>
+                  {s.lien && s.exemple ? (
+                    <a
+                      href={s.lien}
+                      {...(externe ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-medium text-accent-clair hover:text-encre"
+                    >
+                      {s.exemple} <Fleche />
+                    </a>
+                  ) : null}
+                </Reveal>
+              );
+            })}
+            <Reveal as="li" delai={services.elements.length * 50} className="flex flex-col justify-between gap-5 bg-surface p-5 md:p-6">
+              <p className="text-lg font-semibold tracking-[-0.02em]">Un projet en tête ?</p>
+              <a href={devis} target="_blank" rel="noopener noreferrer" className={`${boutonPrincipal} self-start`}>
+                Demander un devis sur WhatsApp <Fleche />
+              </a>
+            </Reveal>
+          </ul>
         </div>
       </section>
 

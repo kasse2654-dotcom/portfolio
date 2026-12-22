@@ -14,6 +14,7 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://moussa-kasse.vercel.app"),
   title: {
     default: "Moussa Kassé · Développeur web & designer graphique",
     template: "%s · Moussa Kassé",
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     locale: "fr_SN",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

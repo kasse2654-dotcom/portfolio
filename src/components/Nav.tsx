@@ -9,6 +9,7 @@ const liens = [
   { href: "/#creations", label: "Créations" },
   { href: "/#video", label: "Motion" },
   { href: "/#marketing", label: "Marketing" },
+  { href: "/#services", label: "Services" },
   { href: "/#a-propos", label: "À propos" },
 ];
 

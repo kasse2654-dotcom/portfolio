@@ -70,6 +70,8 @@ export const lireAPropos = cache(async () => lecteur.singletons.aPropos.readOrTh
 
 export const lireMarketing = cache(async () => (await lecteur.singletons.marketing.readOrThrow()).elements);
 
+export const lireServices = cache(async () => lecteur.singletons.services.readOrThrow());
+
 export const lireCompetences = cache(async () => (await lecteur.singletons.competences.readOrThrow()).domaines);
 
 export const lireParcours = cache(async () => {

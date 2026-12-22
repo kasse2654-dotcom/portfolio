@@ -31,7 +31,7 @@ export default config({
   ui: {
     brand: { name: "Moussa Kassé · Admin", mark: Logo },
     navigation: {
-      Contenu: ["identite", "projets", "creations", "marketing", "aPropos", "competences", "parcours"],
+      Contenu: ["identite", "projets", "creations", "marketing", "services", "aPropos", "competences", "parcours"],
     },
   },
 
@@ -83,6 +83,24 @@ export default config({
             preuve: fields.text({ label: "Preuve (petite ligne bleue)" }),
           }),
           { label: "Éléments", itemLabel: (p) => p.fields.titre.value || "Élément" },
+        ),
+      },
+    }),
+
+    services: singleton({
+      label: "Services",
+      path: "contenu/services",
+      format: { data: "json" },
+      schema: {
+        intro: fields.text({ label: "Phrase d'introduction", multiline: true }),
+        elements: fields.array(
+          fields.object({
+            titre: fields.text({ label: "Titre" }),
+            texte: fields.text({ label: "Texte", multiline: true }),
+            exemple: fields.text({ label: "Texte du lien (facultatif)", description: "Ex. : Exemple : Rabs Création" }),
+            lien: fields.text({ label: "Lien (facultatif)", description: "Une adresse https://… ou une ancre comme /#creations" }),
+          }),
+          { label: "Services", itemLabel: (p) => p.fields.titre.value || "Service" },
         ),
       },
     }),

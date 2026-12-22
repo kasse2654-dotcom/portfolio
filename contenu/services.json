@@ -1,0 +1,35 @@
+{
+  "intro": "Pour les commerces, les créateurs et les petites entreprises. Chaque projet est sur devis, selon vos besoins.",
+  "elements": [
+    {
+      "titre": "Site vitrine",
+      "texte": "Un site rapide qui présente votre activité, vos réalisations et vos contacts, avec un bouton WhatsApp.",
+      "exemple": "Exemple : Rabs Création",
+      "lien": "/projets/rabs-creation"
+    },
+    {
+      "titre": "Boutique avec commande WhatsApp",
+      "texte": "Catalogue, fiches produits et panier. La commande arrive directement sur votre WhatsApp, sans paiement en ligne à gérer.",
+      "exemple": "Démonstration : Arcade Style",
+      "lien": "https://arcade-style-boutique.vercel.app"
+    },
+    {
+      "titre": "Affiches et visuels",
+      "texte": "Affiches, flyers, menus, logos et visuels pour vos réseaux sociaux.",
+      "exemple": "Voir mes créations",
+      "lien": "/#creations"
+    },
+    {
+      "titre": "Vidéo courte",
+      "texte": "Motion design et montage pour vos réseaux, livrés au bon format pour chaque plateforme.",
+      "exemple": "Voir le film Rabs Création",
+      "lien": "/#video"
+    },
+    {
+      "titre": "Mise à jour de votre site",
+      "texte": "Pas le temps de toucher à votre site ? Envoyez-moi vos photos et vos prix sur WhatsApp, je m'occupe de la mise en ligne.",
+      "exemple": "",
+      "lien": ""
+    }
+  ]
+}
