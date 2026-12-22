@@ -193,3 +193,7 @@ html { scrollbar-color: var(--color-ligne-forte) var(--color-fond); }
 .cadre.halo {
   background: radial-gradient(60% 60% at 50% 0%, rgb(47 91 234 / 0.22), transparent 70%), var(--color-fond-2);
 }
+
+/* Changement de format de la vitrine vidéo : fondu court */
+.vitrine-entree { animation: entree 0.5s var(--ease-doux) both; }
+@media (prefers-reduced-motion: reduce) { .vitrine-entree { animation: none; } }

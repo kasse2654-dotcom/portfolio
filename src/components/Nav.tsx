@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 const liens = [
   { href: "/#projets", label: "Projets" },
   { href: "/#creations", label: "Créations" },
-  { href: "/#video", label: "Vidéo" },
+  { href: "/#video", label: "Motion" },
   { href: "/#marketing", label: "Marketing" },
   { href: "/#a-propos", label: "À propos" },
 ];

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { Galerie } from "@/components/Galerie";
 import { Reveal } from "@/components/Reveal";
-import { LecteurVideo } from "@/components/LecteurVideo";
+import { VitrineVideo } from "@/components/VitrineVideo";
 import { Fleche } from "@/components/Fleche";
-import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, videos } from "@/content/site";
+import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, filmPremium } from "@/content/site";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
 const conteneur = "mx-auto max-w-[1280px] px-5 md:px-8";
@@ -167,19 +167,23 @@ export default async function Accueil() {
         </div>
       </section>
 
-      {/* ================= VIDÉO ================= */}
+      {/* ================= VIDÉO / MOTION DESIGN ================= */}
       <section id="video" className="border-t border-ligne py-24 md:py-32">
         <div className={conteneur}>
-          <EnTete titre="Vidéo" note="Montage" />
-          {videos.map((v) => (
-            <Reveal key={v.src} className="cadre overflow-hidden p-2">
-              <LecteurVideo src={v.src} affiche={v.affiche} titre={v.titre} />
-              <p className="flex justify-between px-2 pb-1 pt-3 text-sm text-gris">
-                <span className="text-texte">{v.titre}</span>
-                <span>{v.type}</span>
-              </p>
-            </Reveal>
-          ))}
+          <EnTete titre="Motion design" note="Film de lancement · Rabs Création" />
+          <Reveal>
+            <VitrineVideo formats={filmPremium.formats} titre={filmPremium.titre} />
+          </Reveal>
+          <Reveal delai={80} className="mt-6 grid gap-6 md:grid-cols-12 md:items-start">
+            <p className="max-w-[56ch] text-[17px] leading-relaxed text-gris md:col-span-7">
+              <span className="text-encre">{filmPremium.titre}.</span> {filmPremium.description}
+            </p>
+            <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-ligne-forte bg-ligne text-sm md:col-span-5">
+              <div className="bg-fond-2 p-4"><dt className="text-xs text-gris">Durée</dt><dd className="mt-1 font-medium tabular-nums">30 s</dd></div>
+              <div className="bg-fond-2 p-4"><dt className="text-xs text-gris">Formats</dt><dd className="mt-1 font-medium tabular-nums">16:9 · 9:16 · 1:1</dd></div>
+              <div className="bg-fond-2 p-4"><dt className="text-xs text-gris">Client</dt><dd className="mt-1 font-medium"><Link href="/projets/rabs-creation" className="transition-colors hover:text-accent-clair">Rabs Création</Link></dd></div>
+            </dl>
+          </Reveal>
         </div>
       </section>
 

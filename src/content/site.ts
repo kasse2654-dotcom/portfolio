@@ -134,11 +134,12 @@ export const lireCreations = cache(async (): Promise<Creation[]> => {
 });
 
 // Vidéos : rarement modifiées, elles restent ici
-export const videos = [
-  {
-    titre: "Film de lancement · Rabs Création",
-    type: "Vidéo promotionnelle 16:9",
-    src: "/videos/film-rabs-creation.mp4",
-    affiche: "/videos/film-rabs-creation.webp",
-  },
-];
+export const filmPremium = {
+  titre: "Film de lancement · Rabs Création",
+  description: "Motion design pour le lancement du site : collection, sur-mesure et parcours du site, déclinés pour chaque écran.",
+  formats: [
+    { id: "16x9", label: "16:9", usage: "Site web, YouTube", src: "/videos/film-premium-16x9.mp4", affiche: "/videos/film-premium-16x9.webp", ratio: "16 / 9" },
+    { id: "9x16", label: "9:16", usage: "Reels, TikTok, Stories", src: "/videos/film-premium-9x16.mp4", affiche: "/videos/film-premium-9x16.webp", ratio: "9 / 16" },
+    { id: "1x1", label: "1:1", usage: "Fil Instagram, Facebook", src: "/videos/film-premium-1x1.mp4", affiche: "/videos/film-premium-1x1.webp", ratio: "1 / 1" },
+  ],
+};
