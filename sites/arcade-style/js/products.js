@@ -63,7 +63,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 38000, salePrice: null,
     description: "Hoodie oversize en molleton épais, capuche doublée et poche kangourou. Coupe ample, épaules tombantes, finition brute pour un rendu streetwear net.",
     sizes: ["S", "M", "L", "XL"], colors: ["Noir", "Anthracite"],
-    images: ["assets/images/products/hoodie-midnight-1.jpg", "assets/images/products/hoodie-midnight-2.jpg"],
+    images: ["assets/images/photos/as-hoodie.jpg"],
     stock: 14, isNew: true, featured: true, createdAt: "2026-10-01"
   },
   {
@@ -71,7 +71,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 52000, salePrice: 44000,
     description: "Veste coach légère à boutons-pression, doublure maillée et col droit. Idéale pour les soirées fraîches comme pour les journées en ville.",
     sizes: ["M", "L", "XL"], colors: ["Noir", "Vert olive"],
-    images: ["assets/images/products/veste-coach-1.jpg", "assets/images/products/veste-coach-2.jpg"],
+    images: ["assets/images/photos/as-veste.jpg"],
     stock: 6, isNew: false, featured: true, createdAt: "2026-08-12"
   },
   {
@@ -79,7 +79,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 18000, salePrice: null,
     description: "T-shirt en coton épais 240 g, coupe boxy, col côtelé renforcé. La base parfaite de toute tenue.",
     sizes: ["S", "M", "L", "XL"], colors: ["Blanc cassé", "Noir"],
-    images: ["assets/images/products/tshirt-heavy-1.jpg", "assets/images/products/tshirt-heavy-2.jpg"],
+    images: ["assets/images/photos/as-tshirt.jpg"],
     stock: 30, isNew: true, featured: false, createdAt: "2026-09-28"
   },
   {
@@ -87,7 +87,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 36000, salePrice: null,
     description: "Pantalon cargo coupe droite avec poches latérales à rabat et cordon de serrage aux chevilles. Tissu robuste, confort au quotidien.",
     sizes: ["S", "M", "L", "XL"], colors: ["Anthracite", "Sable"],
-    images: ["assets/images/products/cargo-utility-1.jpg", "assets/images/products/cargo-utility-2.jpg"],
+    images: ["assets/images/photos/as-cargo.jpg"],
     stock: 9, isNew: false, featured: true, createdAt: "2026-07-20"
   },
   {
@@ -95,7 +95,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 28000, salePrice: 23000,
     description: "Chemise coupe boxy en lin mélangé, manches courtes, col cubain. Respirante et élégante pour les journées chaudes.",
     sizes: ["S", "M", "L"], colors: ["Noir", "Blanc cassé"],
-    images: ["assets/images/products/chemise-boxy-1.jpg"],
+    images: ["assets/images/photos/as-chemise.jpg"],
     stock: 4, isNew: false, featured: false, createdAt: "2026-06-30"
   },
   {
@@ -103,7 +103,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 65000, salePrice: null,
     description: "Sneakers basses à semelle épaisse, bande latérale lime et lacets plats. Maintien précis et allure marquée.",
     sizes: ["40", "41", "42", "43", "44", "45"], colors: ["Noir/Lime", "Blanc/Noir"],
-    images: ["assets/images/products/runner-1.jpg", "assets/images/products/runner-2.jpg", "assets/images/products/runner-3.jpg"],
+    images: ["assets/images/photos/as-runner.jpg"],
     stock: 12, isNew: true, featured: true, createdAt: "2026-10-05"
   },
   {
@@ -111,7 +111,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 48000, salePrice: 41000,
     description: "Sneakers basses en cuir synthétique, semelle cousue et doublure respirante. Un classique minimaliste qui va avec tout.",
     sizes: ["39", "40", "41", "42", "43", "44"], colors: ["Blanc", "Noir"],
-    images: ["assets/images/products/court-classic-1.jpg", "assets/images/products/court-classic-2.jpg"],
+    images: ["assets/images/photos/as-court.jpg"],
     stock: 3, isNew: false, featured: false, createdAt: "2026-05-18"
   },
   {
@@ -119,7 +119,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 72000, salePrice: null,
     description: "Haute montante en toile renforcée et daim, semelle crantée. Pensée pour la rue et pour durer.",
     sizes: ["40", "41", "42", "43", "44"], colors: ["Anthracite", "Sable"],
-    images: ["assets/images/products/street-high-1.jpg", "assets/images/products/street-high-2.jpg"],
+    images: ["assets/images/photos/as-high.jpg"],
     stock: 0, isNew: false, featured: false, createdAt: "2026-04-02"
   },
   {
@@ -127,7 +127,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 24000, salePrice: null,
     description: "Sac bandoulière compact, deux compartiments zippés, sangle réglable. Assez grand pour téléphone, clés et portefeuille.",
     sizes: [], colors: ["Noir", "Anthracite"],
-    images: ["assets/images/products/sac-nuit-1.jpg", "assets/images/products/sac-nuit-2.jpg"],
+    images: ["assets/images/photos/as-sac-nuit.jpg"],
     stock: 18, isNew: true, featured: true, createdAt: "2026-09-20"
   },
   {
@@ -135,7 +135,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 42000, salePrice: 36000,
     description: "Sac à dos 20 L en nylon déperlant, poche ordinateur 15 pouces matelassée et poches latérales. Pensé pour la ville.",
     sizes: [], colors: ["Noir", "Gris"],
-    images: ["assets/images/products/urban-pack-1.jpg", "assets/images/products/urban-pack-2.jpg"],
+    images: ["assets/images/photos/as-urban.jpg"],
     stock: 8, isNew: false, featured: false, createdAt: "2026-07-05"
   },
   {
@@ -143,7 +143,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 15000, salePrice: null,
     description: "Casquette six panneaux en coton, logo brodé ton sur ton, fermeture réglable en métal.",
     sizes: [], colors: ["Noir", "Blanc cassé", "Vert lime"],
-    images: ["assets/images/products/casquette-signature-1.jpg"],
+    images: ["assets/images/photos/as-casquette.jpg"],
     stock: 25, isNew: true, featured: true, createdAt: "2026-10-08"
   },
   {
@@ -151,7 +151,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 20000, salePrice: null,
     description: "Lunettes de soleil à monture acétate épaisse et verres teintés protection UV400. Allure affirmée.",
     sizes: [], colors: ["Noir"],
-    images: ["assets/images/products/lunettes-shade-1.jpg", "assets/images/products/lunettes-shade-2.jpg"],
+    images: ["assets/images/photos/as-lunettes.jpg"],
     stock: 11, isNew: false, featured: false, createdAt: "2026-06-12"
   },
   {
@@ -159,7 +159,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 12000, salePrice: null,
     description: "Ceinture sangle tressée à boucle métallique à ouverture rapide. Réglable, solide, discrète.",
     sizes: ["S/M", "L/XL"], colors: ["Noir", "Sable"],
-    images: ["assets/images/products/ceinture-tactical-1.jpg"],
+    images: ["assets/images/photos/as-ceinture.jpg"],
     stock: 5, isNew: false, featured: false, createdAt: "2026-05-30"
   },
   {
@@ -167,7 +167,7 @@ window.ARCADE_DEFAULT_PRODUCTS = [
     price: 9000, salePrice: 7000,
     description: "Bonnet en maille côtelée, doublure douce, étiquette tissée. À porter sur les soirées fraîches de la saison sèche.",
     sizes: [], colors: ["Noir", "Anthracite"],
-    images: ["assets/images/products/bonnet-rib-1.jpg"],
+    images: ["assets/images/photos/as-bonnet.jpg"],
     stock: 20, isNew: true, featured: false, createdAt: "2026-09-15"
   }
 ];

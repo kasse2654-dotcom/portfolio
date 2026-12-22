@@ -171,7 +171,7 @@ window.ArcadeUI = (function () {
             '<li><a href="' + esc(cfg.social.tiktok) + '" target="_blank" rel="noopener">TikTok</a></li>' +
             '<li><a href="' + esc(cfg.social.facebook) + '" target="_blank" rel="noopener">Facebook</a></li></ul></div>' +
         "</div>" +
-        '<p class="footer__legal">© <span id="year"></span> ARCADE STYLE. Marque fictive — aucun paiement en ligne n\'est actif.</p>';
+        '<p class="footer__legal">© <span id="year"></span> ARCADE STYLE. Marque fictive — aucun paiement en ligne n\'est actif. Photos : Pexels.</p>';
       var y = document.getElementById("year");
       if (y) y.textContent = new Date().getFullYear();
     }

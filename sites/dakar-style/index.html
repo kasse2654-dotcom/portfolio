@@ -186,7 +186,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 </style>
 <section class="section marque" id="marque" aria-labelledby="t-marque">
   <div class="wrap">
-    <figure><img src="assets/produits/ensemble.jpg" alt="La collection posée à plat : T-shirt noir, chemise blanc cassé, sneakers et sac noir" width="1000" height="1000" loading="lazy"></figure>
+    <figure><img src="assets/photos/tee.jpg" alt="T-shirts pliés, noir et vert d'eau" width="900" height="1125" loading="lazy"></figure>
     <div>
       <h2 id="t-marque">Inspirée par les rues de Dakar</h2>
       <p class="intro">Son univers s'inspire du style urbain contemporain de Dakar : des vêtements simples à porter, des lignes épurées et un contraste franc entre le noir et le blanc cassé.</p>
@@ -247,7 +247,7 @@ input::placeholder, textarea::placeholder { color: #7c827f; }
 <footer class="pied">
   <div class="wrap">
     <a class="logo" href="#accueil"><i aria-hidden="true"></i>DAKAR STYLE</a>
-    <p>DAKAR STYLE est une marque fictive : aucun paiement n'est possible et aucune commande réelle ne peut être passée.</p>
+    <p>DAKAR STYLE est une marque fictive : aucun paiement n'est possible et aucune commande réelle ne peut être passée. Photos : Pexels.</p>
   </div>
 </footer>
 
@@ -259,7 +259,7 @@ input::placeholder, textarea::placeholder { color: #7c827f; }
 .feuille.ouvert { transform: none; }
 .poignee { width: 44px; height: 5px; border-radius: 9px; background: var(--line); margin: 10px auto 0; }
 .fiche { display: grid; gap: 18px; padding: 14px 18px 22px; }
-.galerie { display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.galerie { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
 .galerie img { scroll-snap-align: start; border-radius: 16px; background: var(--paper-2); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
 .fiche h3 { font-size: 1.7rem; font-weight: 900; }
 .fiche .prix { font-family: var(--display); font-size: 1.3rem; margin-top: 4px; }
@@ -323,15 +323,15 @@ fieldset { border: 0; margin: 0; padding: 0; }
 {
   // Catalogue de démonstration (marque fictive, prix d'exemple en FCFA)
   const produits = [
-    { id: "tee", nom: "T-shirt Essential", type: "Haut", prix: 8000, tailles: ["S", "M", "L", "XL"], couleurs: ["Noir", "Blanc cassé"], images: ["tee-1", "tee-2"], desc: "Coton épais, coupe droite et liseré turquoise au bas du dos." },
-    { id: "chemise", nom: "Chemise Urban", type: "Haut", prix: 15000, tailles: ["S", "M", "L", "XL"], couleurs: ["Blanc cassé", "Noir"], images: ["chemise-1", "chemise-2"], desc: "Chemise à manches courtes, poche poitrine et boutons nacrés." },
-    { id: "cabas", nom: "Sac Daily", type: "Accessoire", prix: 12000, tailles: [], couleurs: ["Noir"], images: ["cabas-1", "cabas-2"], desc: "Un cabas à porter tous les jours, avec une grande poche intérieure et une étiquette turquoise.", nouveau: true },
-    { id: "sneakers", nom: "Sneakers Street", type: "Chaussures", prix: 25000, tailles: ["39", "40", "41", "42", "43", "44"], couleurs: ["Blanc / turquoise"], images: ["sneakers-1", "sneakers-2"], desc: "Une paire blanche, sobre, avec une bande turquoise sur le côté et une semelle noire.", nouveau: true },
+    { id: "tee", nom: "T-shirt Essential", type: "Haut", prix: 8000, tailles: ["S", "M", "L", "XL"], couleurs: ["Noir", "Vert d'eau"], images: ["tee"], desc: "Coton épais et coupe droite, en noir ou en vert d'eau." },
+    { id: "chemise", nom: "Chemise Urban", type: "Haut", prix: 15000, tailles: ["S", "M", "L", "XL"], couleurs: ["Blanc cassé", "Noir"], images: ["chemise"], desc: "Chemise en lin à col officier, légère et respirante." },
+    { id: "cabas", nom: "Sac Daily", type: "Accessoire", prix: 12000, tailles: [], couleurs: ["Noir"], images: ["cabas"], desc: "Un cabas en toile à porter tous les jours, avec une grande poche intérieure.", nouveau: true },
+    { id: "sneakers", nom: "Sneakers Street", type: "Chaussures", prix: 25000, tailles: ["39", "40", "41", "42", "43", "44"], couleurs: ["Blanc"], images: ["sneakers"], desc: "Une paire blanche en cuir, sobre, qui va avec tout.", nouveau: true },
   ];
   const $ = (s) => document.querySelector(s);
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fcfa = (n) => n.toLocaleString("fr-FR").replace(/\s/g, "\u202f") + " FCFA";
-  const img = (n) => "assets/produits/" + n + ".jpg";
+  const img = (n) => "assets/photos/" + n + ".jpg";
 
   // Grille et nouveautés
   $("#grille").innerHTML = produits.map((p) => `
