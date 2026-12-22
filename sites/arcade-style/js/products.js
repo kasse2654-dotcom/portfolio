@@ -53,7 +53,7 @@ window.ARCADE_CONFIG = {
   sizes [] · colors [] · images [] (chemins relatifs ou URL) · stock (nombre)
   isNew (true/false) · featured (true/false = « pièces du moment ») · createdAt (AAAA-MM-JJ)
 
-  Photos : déposez vos fichiers dans assets/images/products/ avec les noms ci-dessous,
+  Photos : déposez vos fichiers dans assets/images/photos/ avec les noms ci-dessous,
   ou changez simplement les chemins. Une image manquante est remplacée automatiquement
   par un visuel de secours propre. Les prix promo ci-dessous sont des DONNÉES DE DÉMO.
 */

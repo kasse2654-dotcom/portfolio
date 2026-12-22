@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="preload" href="assets/images/banners/runner-3d.jpg" as="image">
+  <link rel="preload" href="assets/images/banners/sneaker-3d.jpg" as="image">
 </head>
 <body data-page="home" data-catalogue="home">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -33,8 +33,13 @@
           </div>
         </div>
         <figure class="hero__objet" data-scene3d="hero">
-          <img class="scene3d__repli" src="assets/images/banners/runner-3d.jpg" alt="Sneakers Arcade Runner noires à bande lime" width="1000" height="1000" fetchpriority="high">
-          <figcaption class="hero__legende"><span>Arcade Runner</span><span class="hero__glisser">Fais-la tourner</span></figcaption>
+          <img class="scene3d__repli" src="assets/images/banners/sneaker-3d.jpg" alt="Basket de running noire en maille, bandes corail, semelle blanche" width="1000" height="1000" fetchpriority="high">
+          <div class="coloris" role="group" aria-label="Changer le coloris" hidden>
+            <button type="button" data-coloris="street" aria-pressed="true" style="--c:#16171a" aria-label="Noir"></button>
+            <button type="button" data-coloris="midnight" aria-pressed="false" style="--c:#1f8fc4" aria-label="Bleu"></button>
+            <button type="button" data-coloris="beach" aria-pressed="false" style="--c:#e3bfc0" aria-label="Rose poudré"></button>
+          </div>
+          <figcaption class="hero__legende"><span>Runner Mesh · 3 coloris</span><span class="hero__glisser">Fais-la tourner</span></figcaption>
         </figure>
       </div>
     </section>
@@ -71,17 +76,17 @@
       <div class="anatomie__colle">
         <div class="container anatomie__grille">
           <div class="anatomie__texte">
-            <h2 id="ana-title">Anatomie d'une<br><em>Arcade Runner</em></h2>
+            <h2 id="ana-title">Anatomie d'une<br><em>runner</em></h2>
             <ol class="anatomie__etapes">
-              <li data-etape><span>01</span><div><h3>La tige</h3><p>Une tige noire mate, coupée basse, avec un col rembourré.</p></div></li>
-              <li data-etape><span>02</span><div><h3>Les lacets plats</h3><p>Cinq passages pour un maintien réglable au millimètre.</p></div></li>
-              <li data-etape><span>03</span><div><h3>La bande lime</h3><p>La signature de la marque, sur les deux côtés et au talon.</p></div></li>
-              <li data-etape><span>04</span><div><h3>La semelle épaisse</h3><p>Un amorti blanc et une semelle extérieure en gomme.</p></div></li>
+              <li data-etape><span>01</span><div><h3>La tige en maille</h3><p>Une maille respirante et souple, avec un col rembourré.</p></div></li>
+              <li data-etape><span>02</span><div><h3>Les lacets ronds</h3><p>Six œillets pour ajuster le maintien du pied.</p></div></li>
+              <li data-etape><span>03</span><div><h3>Les bandes latérales</h3><p>Deux renforts qui tiennent le milieu du pied.</p></div></li>
+              <li data-etape><span>04</span><div><h3>La semelle en mousse</h3><p>Une mousse blanche épaisse pour amortir chaque pas.</p></div></li>
             </ol>
-            <a class="btn" href="produit.html?id=p06">Voir l'Arcade Runner</a>
+            <a class="btn" href="catalogue.html?cat=sneakers">Voir les sneakers</a>
           </div>
           <figure class="anatomie__objet" data-scene3d="anatomie">
-            <img class="scene3d__repli" src="assets/images/products/runner-1.jpg" alt="Sneakers Arcade Runner vues de profil" width="800" height="1000" loading="lazy">
+            <img class="scene3d__repli" src="assets/images/banners/sneaker-profil.jpg" alt="Basket de running noire vue de profil" width="1000" height="1000" loading="lazy">
           </figure>
         </div>
       </div>

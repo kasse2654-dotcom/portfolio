@@ -386,3 +386,11 @@ input[type="file"] { padding: 12px; }
 .mt-3 { margin-top: 36px; }
 .mb-2 { margin-bottom: 28px; }
 .text-center { text-align: center; }
+
+/* Pastilles de coloris de la basket 3D */
+.coloris { position: absolute; top: 8%; right: 6%; display: flex; gap: 10px; z-index: 1; }
+.coloris[hidden] { display: none; }
+.coloris button { width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 2px solid var(--line); cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s; }
+.coloris button:hover { transform: scale(1.1); }
+.coloris button[aria-pressed="true"] { border-color: var(--lime); box-shadow: 0 0 0 3px var(--black); }
+.coloris button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
