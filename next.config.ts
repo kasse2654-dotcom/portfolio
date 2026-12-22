@@ -27,8 +27,6 @@ const nextConfig: NextConfig = apercu
       async redirects() {
         return [
           { source: "/admin", destination: "/keystatic", permanent: false },
-          // Démos de boutiques (sites statiques dans public/demos)
-          { source: "/demos/:site(arcade-style|dakar-style)", destination: "/demos/:site/index.html", permanent: false },
         ];
       },
     };

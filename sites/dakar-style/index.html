@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAKAR STYLE · boutique de démonstration</title>
-<meta name="claude:search" content="Maquette de boutique mobile DAKAR STYLE, en noir, blanc cassé et turquoise. On découvre une chemise en 3D devant un soleil turquoise, on ouvre une fiche produit, on choisit sa taille et on remplit un panier de démonstration. Ressemble à une petite boutique de mode urbaine.">
+<title>DAKAR STYLE · mode urbaine à Dakar</title>
 <meta name="description" content="DAKAR STYLE, maquette de boutique mobile : basiques et accessoires pensés pour les rues de Dakar. Marque fictive, aucun achat réel.">
 <meta name="theme-color" content="#0c0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +74,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
       <a href="#boutique">Boutique</a><a href="#nouveautes">Nouveautés</a><a href="#marque">La marque</a><a href="#contact">Contact</a>
     </nav>
     <div class="acts">
-      <button class="ic" id="cart-btn" type="button" aria-label="Ouvrir le panier de démonstration" aria-controls="panier">
+      <button class="ic" id="cart-btn" type="button" aria-label="Ouvrir le panier" aria-controls="panier">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="count" id="cart-count">0</span>
       </button>
@@ -145,7 +144,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <div class="wrap">
     <div class="head">
       <h2 id="t-boutique">La boutique</h2>
-      <p>Quatre pièces de la collection de démonstration. Touchez une pièce pour choisir taille et couleur.</p>
+      <p>Quatre pièces de la collection. Touchez une pièce pour choisir taille et couleur.</p>
     </div>
     <div class="grille" id="grille"></div>
   </div>
@@ -190,7 +189,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <figure><img src="assets/produits/ensemble.jpg" alt="La collection posée à plat : T-shirt noir, chemise blanc cassé, sneakers et sac noir" width="1000" height="1000" loading="lazy"></figure>
     <div>
       <h2 id="t-marque">Inspirée par les rues de Dakar</h2>
-      <p class="intro">DAKAR STYLE est une marque fictive imaginée pour cette démonstration. Son univers s'inspire du style urbain contemporain de Dakar : des vêtements simples à porter, des lignes épurées et un contraste franc entre le noir et le blanc cassé.</p>
+      <p class="intro">Son univers s'inspire du style urbain contemporain de Dakar : des vêtements simples à porter, des lignes épurées et un contraste franc entre le noir et le blanc cassé.</p>
       <ul class="principes">
         <li><div><b>Des coupes simples</b><span>Des pièces faciles à combiner entre elles.</span></div></li>
         <li><div><b>Une palette courte</b><span>Noir profond, blanc cassé et une touche de turquoise.</span></div></li>
@@ -222,7 +221,7 @@ input::placeholder, textarea::placeholder { color: #7c827f; }
   <div class="wrap">
     <div>
       <h2 id="t-contact">Une question sur la collection ?</h2>
-      <p class="lead">Écrivez-nous et décrivez ce que vous cherchez. Cette page est une maquette : le formulaire n'envoie aucun message.</p>
+      <p class="lead">Écrivez-nous et décrivez ce que vous cherchez. Le formulaire n'envoie pas encore de message.</p>
       <dl>
         <div><dt>Adresse e-mail (fictive)</dt><dd>contact@dakarstyle.example</dd></div>
         <div><dt>Ville</dt><dd>Dakar, Sénégal</dd></div>
@@ -234,7 +233,7 @@ input::placeholder, textarea::placeholder { color: #7c827f; }
       <label for="f-msg">Message<textarea id="f-msg" name="message" placeholder="Comment pouvons-nous vous aider ?"></textarea></label>
       <button class="btn btn-teal" type="submit">Envoyer le message</button>
       <p class="statut" id="statut" role="status"></p>
-      <p class="note">Maquette de démonstration : aucune donnée n'est enregistrée ni transmise.</p>
+      <p class="note">Aucune donnée n'est enregistrée ni transmise.</p>
     </form>
   </div>
 </section>
@@ -248,7 +247,7 @@ input::placeholder, textarea::placeholder { color: #7c827f; }
 <footer class="pied">
   <div class="wrap">
     <a class="logo" href="#accueil"><i aria-hidden="true"></i>DAKAR STYLE</a>
-    <p>Maquette de démonstration. DAKAR STYLE est une marque fictive : aucun paiement n'est possible et aucune commande réelle ne peut être passée. Visuels produits réalisés en 3D.</p>
+    <p>DAKAR STYLE est une marque fictive : aucun paiement n'est possible et aucune commande réelle ne peut être passée.</p>
   </div>
 </footer>
 
@@ -315,7 +314,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   <div class="total">
     <div><span>Total</span><b id="total">0 FCFA</b></div>
     <button class="btn btn-teal" type="button" id="commander">Passer commande</button>
-    <p class="note">Maquette : le paiement n'est pas disponible.</p>
+    <p class="note">Paiement en ligne bientôt disponible.</p>
   </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
@@ -427,7 +426,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
     sauver(); rendre();
   });
   $("#cart-btn").addEventListener("click", () => ouvrir($("#panier")));
-  $("#commander").addEventListener("click", () => toast(panier.length ? "Maquette : la commande et le paiement ne sont pas disponibles." : "Ajoutez d'abord une pièce."));
+  $("#commander").addEventListener("click", () => toast(panier.length ? "La commande et le paiement ne sont pas encore disponibles." : "Ajoutez d'abord une pièce."));
   rendre();
 
   let minuteur;
@@ -443,7 +442,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
     e.preventDefault();
     const st = $("#statut"), nom = $("#f-name").value.trim();
     if (!nom || !$("#f-email").value.trim() || !$("#f-msg").value.trim()) { st.style.color = "#f4f2ec"; st.textContent = "Merci de remplir les trois champs."; return; }
-    st.style.color = ""; st.textContent = "Merci " + nom + " ! Maquette : votre message n'a pas été envoyé.";
+    st.style.color = ""; st.textContent = "Merci " + nom + " ! Votre message n'a pas été envoyé (formulaire à brancher).";
     e.target.reset();
   });
 }

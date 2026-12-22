@@ -171,7 +171,7 @@ window.ArcadeUI = (function () {
             '<li><a href="' + esc(cfg.social.tiktok) + '" target="_blank" rel="noopener">TikTok</a></li>' +
             '<li><a href="' + esc(cfg.social.facebook) + '" target="_blank" rel="noopener">Facebook</a></li></ul></div>' +
         "</div>" +
-        '<p class="footer__legal">© <span id="year"></span> ARCADE STYLE. Site de démonstration réalisé par VisioBoost — aucun paiement en ligne n\'est actif.</p>';
+        '<p class="footer__legal">© <span id="year"></span> ARCADE STYLE. Marque fictive — aucun paiement en ligne n\'est actif.</p>';
       var y = document.getElementById("year");
       if (y) y.textContent = new Date().getFullYear();
     }
@@ -264,7 +264,7 @@ window.ArcadeUI = (function () {
         var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
         msg.className = "form-msg " + (ok ? "is-ok" : "is-error");
         msg.textContent = ok
-          ? "Merci ! Démonstration : votre adresse n'a pas été envoyée ni enregistrée. Un service d'emailing sera à brancher."
+          ? "Merci ! Votre adresse n'a pas encore été enregistrée : le service d'e-mailing est à brancher."
           : "Saisissez une adresse e-mail valide.";
         input.setAttribute("aria-invalid", ok ? "false" : "true");
         if (ok) form.reset();
