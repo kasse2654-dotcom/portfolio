@@ -156,7 +156,7 @@ export default async function Accueil() {
                   <span className={puce}>{p.statut}</span>
                   {p.lien && (
                     <a href={p.lien} target="_blank" rel="noopener noreferrer" className={`${boutonSecondaire} py-1.5`}>
-                      Démo <Fleche />
+                      Site <Fleche />
                     </a>
                   )}
                 </div>
