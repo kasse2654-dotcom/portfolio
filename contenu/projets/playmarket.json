@@ -19,7 +19,7 @@
     "GitHub"
   ],
   "lien": "https://playmarket-three.vercel.app",
-  "image": "/images/projets/playmarket/image.webp",
+  "image": "/images/projets/playmarket/accueil-v2.webp",
   "etude": {
     "discriminant": true,
     "value": {
@@ -34,14 +34,14 @@
       "resultat": "La plateforme est en ligne en phase de test : comptes, vendeurs et annonces fonctionnent ; les achats ouvriront avec le paiement agréé.",
       "captures": [
         {
-          "image": "/images/projets/playmarket/capture-1.webp",
+          "image": "/images/projets/playmarket/connexion-v2.webp",
           "legende": "Connexion à l'espace membre",
           "mobile": false
         },
         {
-          "image": "/images/projets/playmarket/capture-2.webp",
-          "legende": "Accueil sur téléphone",
-          "mobile": true
+          "image": "/images/projets/playmarket/parcours-v2.webp",
+          "legende": "Le parcours d'achat, expliqué en quatre étapes",
+          "mobile": false
         }
       ]
     }

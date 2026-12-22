@@ -21,7 +21,7 @@
     "Netlify"
   ],
   "lien": "https://rabs-creation.netlify.app",
-  "image": "/images/projets/rabs-creation/image.webp",
+  "image": "/images/projets/rabs-creation/accueil-v2.webp",
   "etude": {
     "discriminant": true,
     "value": {
@@ -36,7 +36,7 @@
       "resultat": "Le site est en ligne et remis à la cliente, avec un guide pour gérer seule ses produits, ses commandes et ses rendez-vous.",
       "captures": [
         {
-          "image": "/images/projets/rabs-creation/etude/value/captures/0/image.webp",
+          "image": "/images/projets/rabs-creation/boutique-v2.webp",
           "legende": "La boutique",
           "mobile": false
         },
@@ -46,7 +46,7 @@
           "mobile": true
         },
         {
-          "image": "/images/projets/rabs-creation/etude/value/captures/2/image.webp",
+          "image": "/images/projets/rabs-creation/sur-mesure-v2.webp",
           "legende": "La page sur-mesure",
           "mobile": false
         }
