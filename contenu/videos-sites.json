@@ -1,0 +1,18 @@
+{
+  "elements": [
+    {
+      "titre": "Arcade Style",
+      "legende": "Boutique streetwear · basket 3D et commande WhatsApp",
+      "statut": "Démonstration · marque fictive",
+      "video": "/videos/site-arcade-style.mp4",
+      "affiche": "/videos/site-arcade-style.webp"
+    },
+    {
+      "titre": "Rabs Création",
+      "legende": "Site client · couture et accessoires, Gabon",
+      "statut": "Site client en ligne",
+      "video": "/videos/site-rabs-telephone.mp4",
+      "affiche": "/videos/site-rabs-telephone.webp"
+    }
+  ]
+}

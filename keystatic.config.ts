@@ -31,7 +31,7 @@ export default config({
   ui: {
     brand: { name: "Moussa Kassé · Admin", mark: Logo },
     navigation: {
-      Contenu: ["identite", "projets", "creations", "marketing", "services", "aPropos", "competences", "parcours"],
+      Contenu: ["identite", "projets", "creations", "marketing", "services", "videosSites", "aPropos", "competences", "parcours"],
     },
   },
 
@@ -101,6 +101,24 @@ export default config({
             lien: fields.text({ label: "Lien (facultatif)", description: "Une adresse https://… ou une ancre comme /#creations" }),
           }),
           { label: "Services", itemLabel: (p) => p.fields.titre.value || "Service" },
+        ),
+      },
+    }),
+
+    videosSites: singleton({
+      label: "Vidéos de sites",
+      path: "contenu/videos-sites",
+      format: { data: "json" },
+      schema: {
+        elements: fields.array(
+          fields.object({
+            titre: fields.text({ label: "Titre" }),
+            legende: fields.text({ label: "Légende" }),
+            statut: fields.text({ label: "Statut", description: "Ex. : Site client en ligne, Démonstration, Maquette pour un prospect (avec son accord)" }),
+            video: fields.file({ label: "Vidéo verticale (MP4, 9:16)", directory: "public/videos", publicPath: "/videos/", validation: { isRequired: true } }),
+            affiche: fields.image({ label: "Image d'aperçu", directory: "public/videos", publicPath: "/videos/", validation: { isRequired: true } }),
+          }),
+          { label: "Vidéos", itemLabel: (p) => p.fields.titre.value || "Vidéo" },
         ),
       },
     }),

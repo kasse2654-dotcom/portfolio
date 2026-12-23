@@ -4,8 +4,9 @@ import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { Galerie } from "@/components/Galerie";
 import { Reveal } from "@/components/Reveal";
 import { VitrineVideo } from "@/components/VitrineVideo";
+import { CarrouselVideos } from "@/components/CarrouselVideos";
 import { Fleche } from "@/components/Fleche";
-import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, lireServices, filmPremium } from "@/content/site";
+import { lireAPropos, lireCompetences, lireCreations, lireIdentite, lireMarketing, lireParcours, lireProjets, lireServices, lireVideosSites, filmPremium } from "@/content/site";
 
 const delai = (ms: number) => ({ "--delai": `${ms}ms` }) as CSSProperties;
 const conteneur = "mx-auto max-w-[1280px] px-5 md:px-8";
@@ -25,7 +26,7 @@ function EnTete({ titre, note }: { titre: ReactNode; note: string }) {
 }
 
 export default async function Accueil() {
-  const [identite, aPropos, competences, creations, marketing, { etapes: parcours, certification }, projets, services] = await Promise.all([
+  const [identite, aPropos, competences, creations, marketing, { etapes: parcours, certification }, projets, services, videosSites] = await Promise.all([
     lireIdentite(),
     lireAPropos(),
     lireCompetences(),
@@ -34,6 +35,7 @@ export default async function Accueil() {
     lireParcours(),
     lireProjets(),
     lireServices(),
+    lireVideosSites(),
   ]);
   const devis = `${identite.whatsapp.lien}?text=${encodeURIComponent("Bonjour Moussa, j'aimerais un devis pour ")}`;
   const outils = ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "Photoshop", "Illustrator", "Figma", "Marketing digital", "Montage vidéo"];
@@ -195,6 +197,18 @@ export default async function Accueil() {
           </Reveal>
         </div>
       </section>
+
+      {/* ================= SITES EN VIDÉO ================= */}
+      {videosSites.elements.length > 0 ? (
+        <section id="videos-sites" className="border-t border-ligne py-24 md:py-32">
+          <div className={conteneur}>
+            <EnTete titre="Sites en vidéo" note="Faites défiler →" />
+            <Reveal>
+              <CarrouselVideos videos={videosSites.elements} />
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
 
       {/* ================= MARKETING DIGITAL ================= */}
       <section id="marketing" className="border-t border-ligne py-24 md:py-32">
