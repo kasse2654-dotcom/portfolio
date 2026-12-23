@@ -83,7 +83,7 @@ async function scene3d(conteneur, { mode }) {
     const w = conteneur.clientWidth, h = conteneur.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    recul = w / h < 1 ? 1.25 : 1;
+    recul = w / h < 1 ? 1.25 : w < 600 ? 1.18 : 1;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(taille).observe(conteneur);
