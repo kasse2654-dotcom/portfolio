@@ -9,6 +9,7 @@ export async function Footer() {
         <p>© {new Date().getFullYear()} {identite.nom} · Dakar, Sénégal</p>
         <div className="flex gap-6">
           <a href={identite.github} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">GitHub</a>
+          {identite.comeup ? <a href={identite.comeup} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">ComeUp</a> : null}
           <a href={identite.linkedin} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">LinkedIn</a>
           <Link href="/#haut" className="lien-trait hover:text-encre">Haut de page</Link>
         </div>

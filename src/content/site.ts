@@ -62,6 +62,7 @@ export const lireIdentite = cache(async () => {
     whatsapp: { affichage: i.whatsappAffichage, lien: i.whatsappLien ?? "" },
     linkedin: i.linkedin ?? "",
     github: i.github ?? "",
+    comeup: i.comeup ?? "",
     cv: "/cv-moussa-kasse.pdf",
   };
 });

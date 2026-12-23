@@ -337,6 +337,11 @@ export default async function Accueil() {
               <a href={devis} target="_blank" rel="noopener noreferrer" className={`${boutonPrincipal} self-start`}>
                 Demander un devis sur WhatsApp <Fleche />
               </a>
+              {identite.comeup ? (
+                <a href={identite.comeup} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-medium text-accent-clair hover:text-encre">
+                  Ou commander sur ComeUp <Fleche />
+                </a>
+              ) : null}
             </Reveal>
           </ul>
         </div>
@@ -360,6 +365,7 @@ export default async function Accueil() {
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gris">
             <a href={identite.linkedin} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">LinkedIn</a>
             <a href={identite.github} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">GitHub</a>
+            {identite.comeup ? <a href={identite.comeup} target="_blank" rel="noopener noreferrer" className="lien-trait hover:text-encre">ComeUp</a> : null}
             <a href={identite.cv} download className="lien-trait hover:text-encre">CV (PDF)</a>
           </div>
         </Reveal>

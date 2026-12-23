@@ -51,6 +51,7 @@ export default config({
         whatsappLien: fields.url({ label: "WhatsApp (lien)", description: "Ex. : https://wa.me/221766337226" }),
         linkedin: fields.url({ label: "LinkedIn" }),
         github: fields.url({ label: "GitHub" }),
+        comeup: fields.url({ label: "ComeUp (profil de services)" }),
       },
     }),
 
