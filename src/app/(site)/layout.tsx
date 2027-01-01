@@ -13,6 +13,14 @@ const inter = localFont({
   display: "swap",
 });
 
+const archivo = localFont({
+  src: "../../fonts/archivo-variable.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://moussa-kasse.vercel.app"),
   title: {
@@ -31,12 +39,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: "#04060d",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={`${inter.variable} ${archivo.variable}`}>
       <body>
         <a
           href="#contenu"

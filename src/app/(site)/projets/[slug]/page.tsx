@@ -31,7 +31,7 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
   const suivant = projets[(index + 1) % projets.length];
 
   return (
-    <article className="mx-auto max-w-[1280px] px-5 pb-24 pt-28 md:px-8 md:pt-36">
+    <article className="mx-auto max-w-[1360px] px-5 pb-24 pt-28 md:px-10 md:pt-36">
       <Link href="/#projets" className="entree group inline-flex items-center gap-2 text-gris hover:text-encre" style={delai(50)}>
         <Fleche sens="gauche" className="transition-transform duration-300 group-hover:-translate-x-1" />
         <span className="text-sm">Tous les projets</span>
@@ -40,13 +40,13 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
       <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="entree inline-flex items-center gap-2 rounded-full border border-ligne-forte bg-surface/60 px-3 py-1 text-xs font-medium text-gris" style={delai(100)}><span className={`size-1.5 rounded-full ${p.enCours ? "bg-amber-400" : "bg-succes"}`} />{p.statut}</p>
-          <h1 className="mt-4 text-[clamp(40px,6.4vw,80px)] font-semibold leading-[1.02] tracking-[-0.04em]">
+          <h1 className="mt-4 titre text-[clamp(40px,7.4vw,118px)] leading-[0.95]">
             <span className="ligne"><span style={delai(150)}>{p.titre}</span></span>
           </h1>
         </div>
         {p.lien && (
           <div className="entree lg:col-span-4 lg:justify-self-end" style={delai(350)}>
-            <a href={p.lien} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-fonce">
+            <a href={p.lien} target="_blank" rel="noopener noreferrer" className="bouton bouton-plein">
               Voir le site en ligne <Fleche />
             </a>
           </div>
@@ -77,7 +77,7 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
         </Reveal>
         <Reveal as="div" delai={120} className="lg:col-span-8">
           <p className="text-[clamp(20px,2.2vw,26px)] leading-snug tracking-[-0.02em]">{p.resume}</p>
-          <h2 className="mt-12 text-sm font-medium text-gris">Ce que j'ai réalisé</h2>
+          <h2 className="mt-12 text-xl font-semibold">Ce que j'ai réalisé</h2>
           <ul className="mt-4">
             {p.details.map((d) => (
               <li key={d} className="border-t border-ligne py-4 leading-relaxed text-texte">{d}</li>
@@ -90,7 +90,7 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
         <section className="mt-28">
           <div className="grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <h2 className="text-sm font-medium text-gris">Le besoin</h2>
+              <h2 className="text-xl font-semibold">Le besoin</h2>
             </Reveal>
             <Reveal delai={100} className="lg:col-span-8">
               <p className="text-[clamp(22px,2.4vw,30px)] leading-snug tracking-[-0.022em]">{p.etude.besoin}</p>
@@ -99,7 +99,7 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
 
           <div className="mt-20 grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <h2 className="text-sm font-medium text-gris">Ma démarche</h2>
+              <h2 className="text-xl font-semibold">Ma démarche</h2>
             </Reveal>
             <ol className="lg:col-span-8">
               {p.etude.demarche.map((d, i) => (
@@ -136,7 +136,7 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
 
           <div className="mt-20 grid gap-12 border-t border-ligne pt-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <h2 className="text-sm font-medium text-gris">Le résultat</h2>
+              <h2 className="text-xl font-semibold">Le résultat</h2>
             </Reveal>
             <Reveal delai={100} className="lg:col-span-8">
               <p className="text-[clamp(22px,2.4vw,30px)] leading-snug tracking-[-0.022em]">{p.etude.resultat}</p>
@@ -148,7 +148,7 @@ export default async function PageProjet({ params }: { params: Promise<{ slug: s
       {suivant.slug !== p.slug && (
         <Link href={`/projets/${suivant.slug}`} className="cadre group mt-24 block p-6 md:p-8">
           <span className="text-sm text-gris">Projet suivant</span>
-          <span className="mt-2 flex items-center justify-between text-[clamp(32px,4.8vw,56px)] font-semibold leading-none tracking-[-0.035em]">
+          <span className="mt-2 flex items-center justify-between titre text-[clamp(32px,4.8vw,64px)] leading-none">
             {suivant.titre}
             <Fleche sens="droite" className="text-gris transition-transform duration-300 group-hover:translate-x-2 group-hover:text-encre" />
           </span>
