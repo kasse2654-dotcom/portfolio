@@ -38,6 +38,30 @@ export default async function Accueil() {
     lireVideosSites(),
   ]);
   const devis = `${identite.whatsapp.lien}?text=${encodeURIComponent("Bonjour Moussa, j'aimerais un devis pour ")}`;
+  const ecrire = (message: string) => `${identite.whatsapp.lien}?text=${encodeURIComponent(message)}`;
+  const sites = [
+    {
+      titre: "Site vitrine",
+      texte: "Pour présenter votre activité, vos réalisations et vos contacts, et recevoir des demandes.",
+      message: "Bonjour Moussa, je voudrais un site vitrine. Mon activité : ",
+      exemple: "atelier de couture à Libreville",
+      projet: projets.find((p) => p.slug === "rabs-creation"),
+    },
+    {
+      titre: "Boutique en ligne",
+      texte: "Pour montrer vos produits et vos prix. La commande arrive directement sur votre WhatsApp.",
+      message: "Bonjour Moussa, je voudrais une boutique en ligne. Je vends : ",
+      exemple: "démonstration, marque fictive",
+      projet: projets.find((p) => p.slug === "arcade-style"),
+    },
+  ];
+  const deroulement = [
+    { titre: "Vous choisissez", texte: "Le service qui vous convient, sur ma page ComeUp. Le prix y est affiché." },
+    { titre: "On précise le besoin", texte: "Votre activité, vos photos, vos prix et ce que le site doit vous apporter." },
+    { titre: "Vous suivez l'avancée", texte: "Un lien d'aperçu vous permet de voir le site et de demander des corrections." },
+    { titre: "Le site est en ligne", texte: "Je vous montre comment l'utiliser et le partager avec vos clients." },
+  ];
+
   // Premier arrêt de la scène 3D : une campagne déclinée en trois formats, puis un écran par projet
   const campagne = [
     { src: "/videos/film-premium-16x9.webp", ratio: 16 / 9, l: 7.6, x: -2.3, y: 1.45, z: -0.8 },
@@ -217,6 +241,65 @@ export default async function Accueil() {
               </Reveal>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ================= VOUS VOULEZ UN SITE ? ================= */}
+      <section id="site" className="bg-fond-2 py-24 md:py-40">
+        <div className={conteneur}>
+          <EnTete titre="Vous voulez un site ?" note="Dites-moi ce que vous vendez, je crée le site qui va avec. Il s'ouvre vite, même sur un petit téléphone." />
+
+          <ul className="grid gap-16 md:grid-cols-2 md:gap-10 lg:gap-16">
+            {sites.map((x) => (
+              <li key={x.titre}>
+                {x.projet ? (
+                  <Link href={`/projets/${x.projet.slug}`} className="leve block overflow-hidden rounded-lg shadow-[0_60px_80px_-40px_rgb(0_0_0_/_0.95)]">
+                    <Image
+                      src={x.projet.image.src}
+                      alt={`Exemple : ${x.projet.titre}`}
+                      width={x.projet.image.largeur}
+                      height={x.projet.image.hauteur}
+                      sizes="(min-width: 768px) 48vw, 100vw"
+                      className="aspect-[1.73] w-full object-cover object-top"
+                    />
+                  </Link>
+                ) : null}
+                <Reveal className="mt-8">
+                  <h3 className="titre text-[clamp(30px,3.4vw,54px)] leading-none">{x.titre}</h3>
+                  <p className="mt-4 max-w-[44ch] text-lg text-texte">{x.texte}</p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a href={identite.comeup || ecrire(x.message)} target="_blank" rel="noopener noreferrer" className={boutonPrincipal}>
+                      Commander sur ComeUp <Fleche />
+                    </a>
+                    <a href={ecrire(x.message)} target="_blank" rel="noopener noreferrer" className={boutonSecondaire}>
+                      En parler sur WhatsApp
+                    </a>
+                  </div>
+                  {x.projet ? <p className="mt-4 text-sm text-gris">Exemple : {x.projet.titre}, {x.exemple}</p> : null}
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+
+          <ol className="mt-24 grid gap-x-10 gap-y-10 border-t border-ligne-forte pt-10 sm:grid-cols-2 lg:grid-cols-4 md:mt-32">
+            {deroulement.map((d) => (
+              <Reveal as="li" key={d.titre}>
+                <h3 className="text-xl font-semibold tracking-[-0.02em]">{d.titre}</h3>
+                <p className="mt-2 text-gris">{d.texte}</p>
+              </Reveal>
+            ))}
+          </ol>
+
+          <Reveal className="mt-14">
+            <a
+              href={ecrire("Bonjour Moussa, j'ai déjà un site et je voudrais l'améliorer. Voici le lien : ")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={boutonSecondaire}
+            >
+              J'ai déjà un site à améliorer <Fleche />
+            </a>
+          </Reveal>
         </div>
       </section>
 

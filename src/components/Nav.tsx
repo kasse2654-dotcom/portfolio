@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 const liens = [
   { href: "/#marketing", label: "Marketing" },
   { href: "/#projets", label: "Projets" },
+  { href: "/#site", label: "Votre site" },
   { href: "/#creations", label: "Visuels" },
   { href: "/#video", label: "Vidéo" },
   { href: "/#a-propos", label: "À propos" },
@@ -49,7 +50,7 @@ export function Nav() {
           Moussa Kassé
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
           {liens.map((l) => (
             <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-sm text-texte transition-colors duration-150 hover:text-encre">
               {l.label}
@@ -69,7 +70,7 @@ export function Nav() {
           aria-expanded={ouvert}
           aria-controls="menu-mobile"
           aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-          className="relative grid size-11 place-items-center md:hidden"
+          className="relative grid size-11 place-items-center lg:hidden"
         >
           <span className={`absolute h-px w-6 bg-encre transition-transform duration-500 ${ouvert ? "rotate-45" : "-translate-y-1"}`} />
           <span className={`absolute h-px w-6 bg-encre transition-transform duration-500 ${ouvert ? "-rotate-45" : "translate-y-1"}`} />
@@ -79,7 +80,7 @@ export function Nav() {
       {/* Menu plein écran sur téléphone */}
       <div
         id="menu-mobile"
-        className={`fixed inset-x-0 bottom-0 top-16 bg-fond px-5 transition-[opacity,visibility] duration-500 md:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-16 bg-fond px-5 transition-[opacity,visibility] duration-500 lg:hidden ${
           ouvert ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
