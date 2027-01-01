@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { startTransition, useCallback, useEffect, useState, ViewTransition } from "react";
+import { startTransition, useCallback, useEffect, useState, ViewTransition, type PointerEvent } from "react";
 import type { Creation } from "@/content/site";
 import { Reveal } from "./Reveal";
 
@@ -41,19 +41,33 @@ export function Galerie({ creations }: { creations: Creation[] }) {
 
   const courant = actif !== null ? creations[actif] : null;
 
+  // L'affiche s'incline légèrement vers la souris (jamais au doigt)
+  const incliner = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 14}deg`);
+    e.currentTarget.style.setProperty("--rx", `${((e.clientY - r.top) / r.height - 0.5) * -10}deg`);
+  };
+  const redresser = (e: PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.removeProperty("--ry");
+    e.currentTarget.style.removeProperty("--rx");
+  };
+
   return (
     <>
-      <ul className="columns-1 gap-6 sm:columns-2">
+      <ul className="columns-1 gap-8 sm:columns-2 lg:columns-3">
         {creations.map((c, i) => (
-          <Reveal as="li" key={c.titre} delai={(i % 3) * 90} className="mb-5 break-inside-avoid">
+          <Reveal as="li" key={c.titre} delai={(i % 3) * 90} className="mb-10 break-inside-avoid">
             <button
               type="button"
               onClick={() => ouvrir(i)}
-                            className="group block w-full text-left"
+              onPointerMove={incliner}
+              onPointerLeave={redresser}
+              className="incline group block w-full text-left"
               aria-label={`Agrandir : ${c.titre}`}
             >
               <div
-                className={`overflow-hidden rounded-xl border border-ligne-forte ${
+                className={`overflow-hidden rounded-lg shadow-[0_40px_60px_-30px_rgb(0_0_0_/_0.9)] ${
                   c.fond === "clair" ? "bg-white p-6" : c.fond === "sombre" ? "bg-black" : "bg-surface"
                 }`}
               >
@@ -65,7 +79,7 @@ export function Galerie({ creations }: { creations: Creation[] }) {
                       width={c.image.largeur}
                       height={c.image.hauteur}
                       sizes="(min-width: 640px) 620px, 100vw"
-                      className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
+                      className="h-auto w-full "
                     />
                   </ViewTransition>
                 ) : (

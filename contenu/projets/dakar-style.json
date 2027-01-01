@@ -5,7 +5,7 @@
   "enCours": false,
   "contexte": "Mode urbaine, Dakar",
   "annee": "2026",
-  "resume": "Démonstration de boutique pensée d'abord pour le téléphone, en noir, blanc cassé et turquoise : carrousel 3D de vraies photos produits, fiche produit et vrai panier. Marque fictive.",
+  "resume": "Démonstration d'une boutique pensée pour les clients qui achètent au téléphone : produits en 3D dès l'accueil, prix visible, fiche courte et panier toujours à portée. Marque fictive.",
   "details": [
     "Carrousel 3D sur l'accueil : les photos des produits tournent devant un soleil turquoise et l'étiquette de prix suit le produit affiché (three.js).",
     "Vraies photos de vêtements et d'accessoires (banque d'images Pexels).",

@@ -1,6 +1,37 @@
 {
   "domaines": [
     {
+      "domaine": "Marketing digital",
+      "niveau": "Contenus et réseaux",
+      "outils": [
+        "Inbound marketing",
+        "HubSpot",
+        "Contenus",
+        "Facebook",
+        "Instagram",
+        "TikTok"
+      ]
+    },
+    {
+      "domaine": "Design graphique",
+      "niveau": "Intermédiaire",
+      "outils": [
+        "Photoshop",
+        "Illustrator",
+        "Canva",
+        "Figma"
+      ]
+    },
+    {
+      "domaine": "Vidéo",
+      "niveau": "Montage",
+      "outils": [
+        "CapCut",
+        "Montage",
+        "Formats réseaux"
+      ]
+    },
+    {
       "domaine": "Développement web",
       "niveau": "Projets livrés",
       "outils": [
@@ -20,37 +51,6 @@
         "Supabase",
         "PostgreSQL",
         "RLS"
-      ]
-    },
-    {
-      "domaine": "Design graphique",
-      "niveau": "Intermédiaire",
-      "outils": [
-        "Photoshop",
-        "Illustrator",
-        "Canva",
-        "Figma"
-      ]
-    },
-    {
-      "domaine": "Marketing digital",
-      "niveau": "Contenus et réseaux",
-      "outils": [
-        "Inbound marketing",
-        "HubSpot",
-        "Contenus",
-        "Facebook",
-        "Instagram",
-        "TikTok"
-      ]
-    },
-    {
-      "domaine": "Vidéo",
-      "niveau": "Montage",
-      "outils": [
-        "CapCut",
-        "Montage",
-        "Formats réseaux"
       ]
     },
     {
