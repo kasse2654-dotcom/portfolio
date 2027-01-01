@@ -1,7 +1,7 @@
 /*
  * SCÈNE 3D « HORIZON »
  * --------------------
- * Les spécialités de Moussa (marketing, e-commerce, contenu, vidéo, design) sont
+ * Les spécialités de Moussa (marketing, e-commerce, contenu, vidéo, design, web) sont
  * dressées sur l'eau, en lettres de métal, devant le soleil. Le défilement fait
  * avancer la caméra : les mots s'écartent pour la laisser passer, puis la campagne
  * et les projets sortent de l'eau l'un après l'autre pendant que la nuit tombe.
@@ -150,7 +150,7 @@ const EAU = {
 };
 
 /** Spécialités affichées à l'accueil, chaque ligne étant ajustée à la même largeur */
-const MOTS_LARGE = ["MARKETING", "E-COMMERCE", "CONTENU VIDÉO DESIGN"];
+const MOTS_LARGE = ["MARKETING", "E-COMMERCE", "CONTENU VIDÉO DESIGN WEB"];
 const MOTS_ETROIT = ["MARKETING", "E-COMMERCE", "CONTENU VIDÉO", "DESIGN WEB"];
 const LARGEUR_MOTS = 22;
 
