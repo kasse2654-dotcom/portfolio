@@ -56,7 +56,7 @@ export default async function Accueil() {
               <span className="ligne"><span style={delai(140)}>Moussa Kassé</span></span>
             </h1>
             <p className="entree mt-6 max-w-[34ch] text-[clamp(18px,1.8vw,21px)] leading-snug tracking-[-0.012em] text-gris" style={delai(380)}>
-              <span className="text-encre">{identite.titre}.</span> Étudiant en Internet Management et Multimédia ({identite.formation}).
+              <span className="text-encre">{identite.titre}.</span> Étudiant en Internet et Management, spécialité e-Marketing et Communication digitale <span className="whitespace-nowrap">({identite.formation}).</span>
             </p>
             <div className="entree mt-10 flex flex-wrap gap-3" style={delai(500)}>
               <Link href="/#projets" className={boutonPrincipal}>
