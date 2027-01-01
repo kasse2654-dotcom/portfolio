@@ -1,6 +1,6 @@
 # Portfolio · Moussa Kassé
 
-Portfolio personnel : développeur web junior et designer graphique à Dakar.
+Portfolio personnel : marketing digital et création web, à Dakar.
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4
 - Transitions entre pages (View Transitions), défilement fluide (Lenis)

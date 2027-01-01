@@ -24,14 +24,14 @@ const archivo = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://moussa-kasse.vercel.app"),
   title: {
-    default: "Moussa Kassé · Développeur web & designer graphique",
+    default: "Moussa Kassé · Marketing digital & création web",
     template: "%s · Moussa Kassé",
   },
   description:
-    "Portfolio de Moussa Kassé, développeur web junior (Next.js, Supabase) et designer graphique à Dakar. Projets en ligne, créations graphiques, vidéo et contact.",
+    "Moussa Kassé, étudiant en e-Marketing à Dakar : contenus pour les réseaux, vidéos publicitaires, affiches et sites pour les commerces. Disponible pour un stage.",
   openGraph: {
-    title: "Moussa Kassé · Développeur web & designer graphique",
-    description: "Projets web en ligne, créations graphiques, vidéo et contact.",
+    title: "Moussa Kassé · Marketing digital & création web",
+    description: "Contenus, vidéos publicitaires, affiches et sites pour aider les commerces à se faire connaître et à vendre.",
     locale: "fr_SN",
     type: "website",
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04060d",
+  themeColor: "#060607",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

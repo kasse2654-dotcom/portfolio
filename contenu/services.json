@@ -2,16 +2,16 @@
   "intro": "Pour les commerces, les créateurs et les petites entreprises. Chaque projet est sur devis, selon vos besoins.",
   "elements": [
     {
-      "titre": "Site vitrine",
-      "texte": "Un site rapide qui présente votre activité, vos réalisations et vos contacts, avec un bouton WhatsApp.",
-      "exemple": "Exemple : Rabs Création",
-      "lien": "/projets/rabs-creation"
+      "titre": "Contenus pour vos réseaux",
+      "texte": "Des idées de publications, les visuels et les vidéos courtes pour vos pages Facebook, Instagram et TikTok.",
+      "exemple": "Voir ma méthode",
+      "lien": "/#marketing"
     },
     {
-      "titre": "Boutique avec commande WhatsApp",
-      "texte": "Catalogue, fiches produits et panier. La commande arrive directement sur votre WhatsApp, sans paiement en ligne à gérer.",
-      "exemple": "Démonstration : Arcade Style",
-      "lien": "https://arcade-style-boutique.vercel.app"
+      "titre": "Vidéo courte",
+      "texte": "Motion design et montage pour vos réseaux, livrés au bon format pour chaque plateforme.",
+      "exemple": "Voir le film Rabs Création",
+      "lien": "/#video"
     },
     {
       "titre": "Affiches et visuels",
@@ -20,10 +20,16 @@
       "lien": "/#creations"
     },
     {
-      "titre": "Vidéo courte",
-      "texte": "Motion design et montage pour vos réseaux, livrés au bon format pour chaque plateforme.",
-      "exemple": "Voir le film Rabs Création",
-      "lien": "/#video"
+      "titre": "Boutique avec commande WhatsApp",
+      "texte": "Catalogue, fiches produits et panier. La commande arrive directement sur votre WhatsApp, sans paiement en ligne à gérer.",
+      "exemple": "Démonstration : Arcade Style",
+      "lien": "https://arcade-style-boutique.vercel.app"
+    },
+    {
+      "titre": "Site vitrine",
+      "texte": "Un site rapide qui présente votre activité, vos réalisations et vos contacts, avec un bouton WhatsApp.",
+      "exemple": "Exemple : Rabs Création",
+      "lien": "/projets/rabs-creation"
     },
     {
       "titre": "Mise à jour de votre site",

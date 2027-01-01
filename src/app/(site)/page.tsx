@@ -38,7 +38,34 @@ export default async function Accueil() {
     lireVideosSites(),
   ]);
   const devis = `${identite.whatsapp.lien}?text=${encodeURIComponent("Bonjour Moussa, j'aimerais un devis pour ")}`;
-  const ecrans = projets.map((p) => ({ src: p.image.src, ratio: p.image.largeur / p.image.hauteur }));
+  // Premier arrêt de la scène 3D : une campagne déclinée en trois formats, puis un écran par projet
+  const campagne = [
+    { src: "/videos/film-premium-16x9.webp", ratio: 16 / 9, l: 7.6, x: -2.3, y: 1.45, z: -0.8 },
+    { src: "/videos/film-premium-1x1.webp", ratio: 1, l: 3.5, x: -3, y: -1.9, z: 0.3 },
+    { src: "/videos/film-premium-9x16.webp", ratio: 9 / 16, l: 4.1, x: 3.5, y: 0, z: 0.9, video: "/videos/rabs-reseaux-9x16.mp4" },
+  ];
+  const ecrans = [campagne, ...projets.map((p) => [{ src: p.image.src, ratio: p.image.largeur / p.image.hauteur }])];
+  const image = (titre: string) => creations.find((c) => c.titre === titre)?.image;
+  const etapesClient = [
+    {
+      titre: "Attirer",
+      texte: "Une affiche, un visuel ou une vidéo courte qui arrête le regard et dit en deux secondes ce que vend le commerce.",
+      visuels: [image("Le Festin"), { src: "/videos/film-premium-9x16.webp", largeur: 1080, hauteur: 1920 }],
+      legende: "Affiche Le Festin et vidéo verticale Rabs Création",
+    },
+    {
+      titre: "Convaincre",
+      texte: "Une page claire, de belles photos, des prix visibles et un bouton pour commander ou prendre rendez-vous.",
+      visuels: [projets.find((p) => p.slug === "rabs-creation")?.etude?.captures.find((c) => !c.mobile)],
+      legende: "Boutique en ligne de Rabs Création",
+    },
+    {
+      titre: "Fidéliser",
+      texte: "Des publications régulières et des contenus utiles, pour que le client garde la marque en tête et revienne.",
+      visuels: [image("Rita's Pastries"), image("Royal Men")],
+      legende: "Menu Rita's Pastries et flyer Royal Men",
+    },
+  ];
 
   return (
     <div id="haut">
@@ -47,17 +74,17 @@ export default async function Accueil() {
         <section data-etape className="h-svh">
           <div className={`${conteneur} accueil-texte flex h-full flex-col justify-end pb-8 md:pb-12`}>
             <div className="grid items-end gap-6 lg:grid-cols-[1fr_minmax(0,390px)] lg:gap-16">
-              <h1 className="titre text-[clamp(46px,8.3vw,136px)] leading-[0.9]">
+              <h1 className="titre text-[clamp(42px,6.4vw,108px)] leading-[0.9]">
                 <span className="ligne"><span style={delai(100)}>Moussa</span></span>
                 <span className="ligne"><span style={delai(200)}>Kassé</span></span>
               </h1>
               <div className="entree lg:pb-3" style={delai(420)}>
                 <p className="text-[17px] leading-snug text-texte md:text-lg">
-                  <span className="font-semibold text-encre">{identite.titre}</span> à Dakar. Étudiant en e-Marketing et Communication digitale à l'UCAD. {identite.disponibilite}.
+                  <span className="font-semibold text-encre">{identite.titre}</span> à Dakar. J'aide les commerces à se faire connaître et à vendre en ligne : contenus, vidéos et sites. {identite.disponibilite}.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/#projets" className={boutonPrincipal}>
-                    Voir les projets <Fleche sens="droite" />
+                  <Link href="/#campagne" className={boutonPrincipal}>
+                    Voir mon travail <Fleche sens="droite" />
                   </Link>
                   <a href={identite.cv} download className={boutonSecondaire}>
                     Télécharger le CV
@@ -68,8 +95,38 @@ export default async function Accueil() {
           </div>
         </section>
 
-        {/* Temps de traversée entre les deux lettres */}
+        {/* Temps de traversée entre les mots */}
         <div className="h-[45svh]" aria-hidden />
+
+        {/* Campagne : le film de lancement dans ses trois formats */}
+        <div className="relative">
+          <span id="campagne" className="absolute top-[24svh]" aria-hidden />
+          <article data-etape className="h-[150svh]">
+            <div className={`${conteneur} sticky top-0 flex h-svh flex-col justify-between gap-6 pb-8 pt-[16svh] lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-16 lg:pt-20`}>
+              <Link href="/#video" aria-label="Voir le film de lancement de Rabs Création" className="horizon-image relative block lg:order-2 lg:col-span-7">
+                <Image
+                  src="/videos/film-premium-16x9.webp"
+                  alt="Film de lancement de Rabs Création"
+                  width={1920}
+                  height={1080}
+                  sizes="(min-width: 1024px) 56vw, 100vw"
+                  className="h-auto w-full rounded-lg"
+                />
+              </Link>
+              <div className="lg:col-span-5">
+                <p className="text-sm text-accent-clair md:text-base">Lancement de Rabs Création</p>
+                <h2 className="titre mt-2 text-[clamp(34px,4.6vw,76px)] leading-[0.95]">Un message, tous les écrans</h2>
+                <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-texte md:text-[17px]">
+                  Un film pour présenter la marque, décliné en trois formats : paysage pour le site et YouTube, vertical pour Reels, TikTok et Stories, carré pour le fil Instagram et Facebook.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/#video" className={boutonPrincipal}>Voir le film</Link>
+                  <Link href="/#marketing" className={boutonSecondaire}>Ma méthode</Link>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
 
         <div className="relative">
           <span id="projets" className="absolute top-[24svh]" aria-hidden />
@@ -80,7 +137,7 @@ export default async function Accueil() {
                 <Link
                   href={`/projets/${p.slug}`}
                   aria-label={`Voir le projet ${p.titre}`}
-                  className={`horizon-image relative block lg:col-span-7 ${i % 2 === 0 ? "lg:order-2" : ""}`}
+                  className={`horizon-image relative block lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}
                 >
                   <ViewTransition name={`projet-${p.slug}`}>
                     <Image
@@ -93,11 +150,11 @@ export default async function Accueil() {
                     />
                   </ViewTransition>
                 </Link>
-                <div className={`lg:col-span-5 ${i % 2 === 0 ? "" : "lg:col-start-8 lg:pl-8"}`}>
+                <div className={`lg:col-span-5 ${i % 2 === 1 ? "" : "lg:col-start-8 lg:pl-8"}`}>
                   <p className="text-sm text-accent-clair md:text-base">{p.statut}</p>
                   <h3 className="titre mt-2 text-[clamp(34px,4.6vw,76px)] leading-[0.95]">{p.titre}</h3>
                   <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-texte md:text-[17px]">{p.resume}</p>
-                  <p className="techno mt-3 text-sm text-gris">{p.techno.join(", ")}</p>
+                  <p className="techno mt-3 text-sm text-gris">{p.contexte}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Link href={`/projets/${p.slug}`} className={boutonPrincipal}>
                       Découvrir le projet
@@ -116,10 +173,57 @@ export default async function Accueil() {
         <div className="horizon-sortie h-[40svh]" aria-hidden />
       </Horizon>
 
+      {/* ================= MARKETING DIGITAL : le chemin du client ================= */}
+      <section id="marketing" className="py-24 md:py-40">
+        <div className={conteneur}>
+          <Reveal className="mb-20 md:mb-32">
+            <h2 className={`${titreSection} max-w-[16ch]`}>Du premier regard à la commande</h2>
+            <p className="mt-6 max-w-[54ch] text-lg text-gris">
+              C'est le chemin que je prépare pour chaque commerce, selon la méthode inbound marketing : attirer, convaincre, fidéliser.
+            </p>
+          </Reveal>
+
+          <ol className="space-y-28 md:space-y-44">
+            {etapesClient.map((e, i) => {
+              const visuels = e.visuels.filter((v) => v !== undefined);
+              return (
+                <li key={e.titre} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                  <Reveal className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                    <h3 className="titre text-[clamp(44px,5vw,84px)] leading-[0.92]">{e.titre}</h3>
+                    <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-texte">{e.texte}</p>
+                  </Reveal>
+                  <figure className={`lg:col-span-7 ${i % 2 === 1 ? "pivot-gauche" : "pivot-droite"}`}>
+                    <div className="flex items-center gap-4 md:gap-6">
+                      {visuels.map((v) => (
+                        <div key={v.src} style={{ flex: v.largeur / v.hauteur }} className="overflow-hidden rounded-lg shadow-[0_60px_80px_-40px_rgb(0_0_0_/_0.95)]">
+                          <Image src={v.src} alt="" width={v.largeur} height={v.hauteur} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
+                        </div>
+                      ))}
+                    </div>
+                    <figcaption className="mt-4 text-sm text-gris">{e.legende}</figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* Ce que je sais faire, avec la preuve */}
+          <ul className="mt-28 border-t border-ligne-forte md:mt-44">
+            {marketing.map((m) => (
+              <Reveal as="li" key={m.titre} className="grid gap-2 border-b border-ligne-forte py-7 md:grid-cols-12 md:items-baseline md:gap-8">
+                <h3 className="text-2xl font-semibold tracking-[-0.02em] md:col-span-4">{m.titre}</h3>
+                <p className="max-w-[52ch] text-gris md:col-span-5">{m.texte}</p>
+                <p className="font-medium text-accent-clair md:col-span-3 md:text-right">{m.preuve}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ================= CRÉATIONS ================= */}
       <section id="creations" className="py-24 md:py-40">
         <div className={conteneur}>
-          <EnTete titre="Créations" note="Affiches, logos et flyers pour des commerces et des événements." />
+          <EnTete titre="Affiches et visuels" note="Des supports de communication pour des commerces et des événements." />
           <Galerie creations={creations} />
         </div>
       </section>
@@ -127,7 +231,7 @@ export default async function Accueil() {
       {/* ================= VIDÉO / MOTION DESIGN ================= */}
       <section id="video" className="py-24 md:py-40">
         <div className={conteneur}>
-          <EnTete titre="Motion design" note="Le film de lancement de Rabs Création, décliné pour chaque écran." />
+          <EnTete titre="Vidéo publicitaire" note="Le film de lancement de Rabs Création, décliné pour chaque écran." />
           <Reveal className="leve">
             <VitrineVideo formats={filmPremium.formats} titre={filmPremium.titre} />
           </Reveal>
@@ -148,53 +252,13 @@ export default async function Accueil() {
       {videosSites.elements.length > 0 ? (
         <section id="videos-sites" className="py-24 md:py-40">
           <div className={conteneur}>
-            <EnTete titre="Sites en vidéo" note="Le parcours de chaque site, filmé sur téléphone." />
+            <EnTete titre="Le parcours client, en vidéo" note="Ce que voit un client sur son téléphone, de l'accueil au produit." />
             <Reveal>
               <CarrouselVideos videos={videosSites.elements} />
             </Reveal>
           </div>
         </section>
       ) : null}
-
-      {/* ================= MARKETING DIGITAL ================= */}
-      <section id="marketing" className="py-24 md:py-40">
-        <div className={conteneur}>
-          <EnTete titre="Marketing digital" note="Des contenus pensés pour les réseaux, du visuel à la vidéo." />
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Vidéo verticale réalisée pour les réseaux sociaux */}
-            <Reveal className="lg:col-span-5">
-              <figure className="telephone mx-auto w-full max-w-[320px]">
-                <div className="overflow-hidden rounded-[28px] border-[6px] border-surface bg-black shadow-[0_60px_90px_-40px_rgb(0_0_0_/_0.9)] ring-1 ring-ligne-forte">
-                  <video
-                    src="/videos/rabs-reseaux-9x16.mp4"
-                    poster="/videos/rabs-reseaux-9x16.webp"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label="Vidéo verticale de lancement Rabs Création pour les réseaux sociaux"
-                    className="aspect-[9/16] w-full object-cover"
-                  />
-                </div>
-                <figcaption className="mt-4 text-center text-sm text-gris">Lancement Rabs Création · format 9:16</figcaption>
-              </figure>
-            </Reveal>
-
-            <ul className="divide-y divide-ligne-forte border-y border-ligne-forte lg:col-span-7">
-              {marketing.map((m, i) => (
-                <Reveal as="li" key={m.titre} delai={i * 60} className="grid gap-3 py-7 sm:grid-cols-[1fr_auto] sm:gap-8">
-                  <div>
-                    <h3 className="text-2xl font-semibold tracking-[-0.02em]">{m.titre}</h3>
-                    <p className="mt-2 max-w-[52ch] text-gris">{m.texte}</p>
-                  </div>
-                  <p className="self-start text-sm font-medium text-accent-clair sm:pt-2 sm:text-right">{m.preuve}</p>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
 
       {/* ================= À PROPOS ================= */}
       <section id="a-propos" className="py-24 md:py-40">

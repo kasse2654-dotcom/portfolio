@@ -9,7 +9,7 @@ import type { Ecran } from "@/scene/horizon";
  * - La 3D n'est chargée qu'après l'affichage du texte, et seulement si l'appareil la supporte.
  * - Si la personne demande moins d'animations, ou économise ses données : image fixe.
  */
-export function Horizon({ ecrans, children }: { ecrans: Ecran[]; children: ReactNode }) {
+export function Horizon({ ecrans, children }: { ecrans: Ecran[][]; children: ReactNode }) {
   const racine = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 

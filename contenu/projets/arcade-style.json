@@ -5,7 +5,7 @@
   "enCours": false,
   "contexte": "Boutique streetwear, Sénégal",
   "annee": "2026",
-  "resume": "Démonstration de boutique streetwear, avec une basket 3D réaliste que l'on fait tourner et changer de coloris : catalogue, filtres, favoris, panier et commande par WhatsApp. Marque fictive.",
+  "resume": "Démonstration d'une boutique pensée pour vendre : une basket 3D que l'on fait tourner pour capter l'attention, des promotions, puis un panier qui envoie la commande sur WhatsApp. Marque fictive.",
   "details": [
     "Basket 3D photoréaliste sur l'accueil : on la fait tourner au doigt et on change son coloris (three.js, modèle Shopify sous licence CC BY 4.0).",
     "Section « Anatomie » : au défilement, la caméra fait le tour de la chaussure et s'approche de chaque partie.",

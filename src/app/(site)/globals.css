@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------
-   Couleurs et polices du site (nuit sur l'océan, accent soleil)
+   Couleurs et polices du site (noir et blanc, le soleil en seule couleur)
    ------------------------------------------------------------ */
 @theme {
-  /* La nuit tombe sur l'océan : bleu nuit, blanc, et le soleil de Dakar en accent */
-  --color-fond: #04060d;
-  --color-fond-2: #0a0e19;
-  --color-surface: #141a29;
-  --color-encre: #f6f7fb;
-  --color-texte: #d9dfee;
-  --color-gris: #9ba5bd;
-  --color-gris-2: #8b93a1;
-  --color-gris-3: #66708a;
-  --color-ligne: #182033;
-  --color-ligne-forte: #263049;
-  --color-accent: #ff9f5a;
-  --color-accent-fonce: #ffb47e;
-  --color-accent-clair: #ffb684;
+  /* Noir, gris neutres et blanc ; un seul accent, le ton chaud du soleil */
+  --color-fond: #060607;
+  --color-fond-2: #0c0c0e;
+  --color-surface: #17171a;
+  --color-encre: #f7f7f8;
+  --color-texte: #dcdcdf;
+  --color-gris: #a3a3a9;
+  --color-gris-2: #919197;
+  --color-gris-3: #6e6e74;
+  --color-ligne: #1e1e21;
+  --color-ligne-forte: #303034;
+  --color-accent: #f0b985;
+  --color-accent-fonce: #f6cda6;
+  --color-accent-clair: #f0c49a;
   --color-succes: #27a644;
 
   --font-titre: var(--font-archivo), system-ui, sans-serif;
@@ -58,7 +58,7 @@ body {
   border-radius: 6px;
 }
 
-/* Grands titres : Archivo élargi, à l'échelle du monument MK */
+/* Grands titres : Archivo élargi, à l'échelle des lettres 3D */
 .titre {
   font-family: var(--font-titre);
   font-stretch: 122%;
@@ -78,15 +78,15 @@ body {
   transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease-doux);
 }
 .bouton:active { transform: scale(0.98); }
-.bouton-plein { background: var(--color-accent); color: #190b02; }
-.bouton-plein:hover { background: var(--color-accent-fonce); }
-.bouton-trait { border: 1px solid rgb(200 214 255 / 0.28); background: rgb(4 6 13 / 0.5); color: var(--color-encre); }
-.bouton-trait:hover { border-color: rgb(200 214 255 / 0.6); background: rgb(4 6 13 / 0.75); }
+.bouton-plein { background: var(--color-encre); color: #0b0b0c; }
+.bouton-plein:hover { background: #d6d6da; }
+.bouton-trait { border: 1px solid rgb(255 255 255 / 0.28); background: rgb(6 6 7 / 0.5); color: var(--color-encre); }
+.bouton-trait:hover { border-color: rgb(255 255 255 / 0.6); background: rgb(6 6 7 / 0.75); }
 
 /* ------------------------------------------------------------
    Scène 3D (composant <Horizon>)
    ------------------------------------------------------------ */
-.horizon-fond { background: #04060d url("/images/scene/horizon.webp") center / cover no-repeat; }
+.horizon-fond { background: #060607 url("/images/scene/horizon.webp") center / cover no-repeat; }
 @media (max-aspect-ratio: 1 / 1) { .horizon-fond { background-image: url("/images/scene/horizon-mobile.webp"); } }
 .horizon-canvas { opacity: 0; transition: opacity 0.9s ease-out; }
 .horizon[data-scene="prete"] .horizon-canvas { opacity: 1; }
@@ -95,14 +95,14 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(4 6 13 / 0.82), rgb(4 6 13 / 0.35) 34%, transparent 58%);
+  background: linear-gradient(to top, rgb(6 6 7 / 0.9), rgb(6 6 7 / 0.62) 26%, transparent 42%);
 }
-@media (max-aspect-ratio: 1 / 1) { .horizon-fond::after { background: linear-gradient(to top, #04060d 8%, rgb(4 6 13 / 0.8) 36%, transparent 58%); } }
+@media (max-aspect-ratio: 1 / 1) { .horizon-fond::after { background: linear-gradient(to top, #060607 8%, rgb(6 6 7 / 0.86) 40%, transparent 62%); } }
 /* Quand la 3D est prête, l'écran 3D remplace l'image : le lien reste cliquable au même endroit */
 .horizon[data-scene="prete"] .horizon-image img { opacity: 0; }
 @media (min-width: 1024px) { .horizon[data-scene="prete"] .horizon-image { transform: translateY(-9svh); } }
 /* Sans la 3D, les projets reçoivent un fond sombre pour rester lisibles */
-.horizon:not([data-scene="prete"]) article { background: rgb(4 6 13 / 0.9); }
+.horizon:not([data-scene="prete"]) article { background: rgb(6 6 7 / 0.9); }
 /* Petits téléphones : tout doit tenir dans l'écran */
 @media (max-width: 480px) {
   .horizon .bouton { padding: 0 14px; font-size: 14px; }
@@ -123,26 +123,31 @@ body {
 /* Le contact referme le voyage : le soleil revient */
 .aube {
   background:
-    radial-gradient(55% 46% at 72% 104%, rgb(255 176 104 / 0.95), rgb(246 104 42 / 0.62) 34%, rgb(70 62 170 / 0.3) 68%, transparent),
-    linear-gradient(to bottom, var(--color-fond), #081233 62%, #16286b);
+    radial-gradient(46% 38% at 72% 106%, rgb(246 214 180 / 0.6), rgb(190 170 150 / 0.22) 45%, transparent),
+    linear-gradient(to bottom, var(--color-fond), #17171a);
 }
 
 /* Les grands visuels se relèvent en arrivant à l'écran (navigateurs compatibles) */
 @supports (animation-timeline: view()) {
-  .leve, .telephone {
+  .leve, .pivot-droite, .pivot-gauche {
     animation: lever linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 42%;
   }
-  .telephone { animation-name: pivoter; }
+  .pivot-droite { animation-name: pivoter-droite; }
+  .pivot-gauche { animation-name: pivoter-gauche; }
 }
 @keyframes lever {
   from { transform: perspective(1400px) rotateX(34deg) scale(0.9); transform-origin: 50% 100%; }
   to { transform: perspective(1400px) rotateX(0) scale(1); transform-origin: 50% 100%; }
 }
-@keyframes pivoter {
-  from { transform: perspective(1200px) rotateY(-38deg) rotateX(10deg); }
-  to { transform: perspective(1200px) rotateY(-9deg) rotateX(3deg); }
+@keyframes pivoter-droite {
+  from { transform: perspective(1400px) rotateY(-32deg) rotateX(8deg) scale(0.92); }
+  to { transform: perspective(1400px) rotateY(-7deg) rotateX(2deg) scale(1); }
+}
+@keyframes pivoter-gauche {
+  from { transform: perspective(1400px) rotateY(32deg) rotateX(8deg) scale(0.92); }
+  to { transform: perspective(1400px) rotateY(7deg) rotateX(2deg) scale(1); }
 }
 
 /* Affiches : elles s'inclinent vers la souris */

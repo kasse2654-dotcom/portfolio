@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const liens = [
-  { href: "/#projets", label: "Projets" },
-  { href: "/#creations", label: "Créations" },
-  { href: "/#video", label: "Motion" },
   { href: "/#marketing", label: "Marketing" },
-  { href: "/#services", label: "Services" },
+  { href: "/#projets", label: "Projets" },
+  { href: "/#creations", label: "Visuels" },
+  { href: "/#video", label: "Vidéo" },
   { href: "/#a-propos", label: "À propos" },
+  { href: "/#services", label: "Services" },
 ];
 
 export function Nav() {
